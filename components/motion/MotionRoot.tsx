@@ -11,6 +11,9 @@ import { routeRendered } from "@/lib/transition";
 
 const Cursor = dynamic(() => import("./Cursor"), { ssr: false });
 
+/** GitHub Pages serves /cv/ while the framework writes /cv. Same page. */
+const trim = (path: string) => path.replace(/\/$/, "");
+
 /**
  * Mounted once in the layout. Owns every page-wide motion concern:
  * smooth scrolling, anchor jumps, reveals, pointer feedback, the progress
@@ -41,7 +44,7 @@ export default function MotionRoot() {
       const link = e.target instanceof Element ? e.target.closest<HTMLAnchorElement>("a[href]") : null;
       if (!link || link.target === "_blank" || link.hasAttribute("download")) return;
       const url = new URL(link.href, window.location.href);
-      if (url.origin !== window.location.origin || url.pathname !== window.location.pathname || !url.hash) return;
+      if (url.origin !== window.location.origin || trim(url.pathname) !== trim(window.location.pathname) || !url.hash) return;
       const target = document.getElementById(decodeURIComponent(url.hash.slice(1)));
       if (!target) return;
       e.preventDefault();

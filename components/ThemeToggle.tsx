@@ -6,24 +6,19 @@ import { sound } from "@/lib/sound";
 export default function ThemeToggle() {
   const [light, setLight] = useState(false);
 
-  useEffect(() => {
-    const t = (localStorage.getItem("bm-theme") || "dark") as string;
-    if (t === "light") {
-      document.documentElement.dataset.theme = "light";
-      setLight(true);
-    }
-  }, []);
+  // The boot script has already applied the saved theme.
+  useEffect(() => setLight(document.documentElement.dataset.theme === "light"), []);
 
   const toggle = () => {
     sound.click("crisp");
-    if (light) {
-      document.documentElement.removeAttribute("data-theme");
-      localStorage.setItem("bm-theme", "dark");
-      setLight(false);
-    } else {
-      document.documentElement.dataset.theme = "light";
-      localStorage.setItem("bm-theme", "light");
-      setLight(true);
+    const next = !light;
+    setLight(next);
+    if (next) document.documentElement.dataset.theme = "light";
+    else delete document.documentElement.dataset.theme;
+    try {
+      localStorage.setItem("bm-theme", next ? "light" : "dark");
+    } catch {
+      // Storage is blocked: the choice lasts for this visit.
     }
   };
 

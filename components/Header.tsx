@@ -31,6 +31,20 @@ export default function Header() {
   const [muted, setMuted] = useState(false);
   const menu = useDialog<HTMLDivElement>(open, () => setOpen(false));
 
+  // The sheet only exists below the xl breakpoint: never leave it open, and the
+  // page locked, behind a layout that cannot show it.
+  useEffect(() => {
+    const wide = window.matchMedia("(min-width: 1280px)");
+    const close = () => setOpen(false);
+    const heard = () => setMuted(sound.isMuted());
+    wide.addEventListener("change", close);
+    window.addEventListener("bm-sound", heard);
+    return () => {
+      wide.removeEventListener("change", close);
+      window.removeEventListener("bm-sound", heard);
+    };
+  }, []);
+
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
@@ -105,7 +119,7 @@ export default function Header() {
   return (
     <header
       dir="ltr"
-      className={`fixed inset-x-0 top-0 z-[80] border-b transition-colors duration-base ${
+      className={`${cortex ? "obsidian " : ""}fixed inset-x-0 top-0 z-[80] border-b transition-colors duration-base ${
         scrolled || open ? "border-line bg-bg" : "border-transparent"
       }`}
     >
@@ -133,9 +147,7 @@ export default function Header() {
           <button
             type="button"
             onClick={() => {
-              const next = sound.toggleMute();
-              setMuted(next);
-              if (!next) sound.click("crisp");
+              if (!sound.toggleMute()) sound.click("crisp");
             }}
             aria-pressed={!muted}
             aria-label={t("nav.sound")}

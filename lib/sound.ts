@@ -73,6 +73,7 @@ class SoundEngine {
 
   public toggleMute() {
     this.muted = !this.muted;
+    window.dispatchEvent(new Event("bm-sound"));
     return this.muted;
   }
 

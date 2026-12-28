@@ -14,7 +14,12 @@ let locks = 0;
 let release: (() => void) | null = null;
 const listeners = new Set<() => void>();
 
-const byFramer = ({ timestamp }: { timestamp: number }) => lenis?.raf(timestamp);
+/** An anchor followed while the page was locked, served once it is free. */
+let pending: HTMLElement | number | null = null;
+
+// One clock for both loops. Framer counts from page load and GSAP from its own
+// start, so passing their times on would jump the scroll at the hand-over.
+const step = () => lenis?.raf(performance.now());
 
 export const prefersReduced = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -35,12 +40,12 @@ export function startSmoothScroll() {
       prevent: (node) => node.closest("[data-lenis-prevent]") !== null,
     });
     if (locks > 0) lenis.stop();
-    frame.update(byFramer, true);
+    frame.update(step, true);
     listeners.forEach((fn) => fn());
   });
   return () => {
     cancelled = true;
-    cancelFrame(byFramer);
+    cancelFrame(step);
     lenis?.destroy();
     lenis = null;
   };
@@ -53,26 +58,29 @@ type TriggerLike = { update: () => void };
 
 /** Hands the loop to GSAP so Lenis and ScrollTrigger read the same frame. */
 export function attachGsap(gsap: GsapLike, ScrollTrigger: TriggerLike) {
-  const tick = (t: number) => lenis?.raf(t * 1000);
   const onScroll = () => ScrollTrigger.update();
   const bind = () => {
     if (!lenis) return;
-    cancelFrame(byFramer);
+    cancelFrame(step);
     lenis.on("scroll", onScroll);
-    gsap.ticker.add(tick);
+    gsap.ticker.add(step);
     gsap.ticker.lagSmoothing(0);
   };
   bind();
   if (!lenis) listeners.add(bind);
   return () => {
     listeners.delete(bind);
-    gsap.ticker.remove(tick);
+    gsap.ticker.remove(step);
     lenis?.off("scroll", onScroll);
-    if (lenis) frame.update(byFramer, true);
+    if (lenis) frame.update(step, true);
   };
 }
 
 export function scrollToTarget(target: HTMLElement | number) {
+  if (locks > 0) {
+    pending = target;
+    return;
+  }
   const immediate = prefersReduced();
   if (lenis && !immediate) {
     lenis.scrollTo(target, {
@@ -90,7 +98,10 @@ export function scrollToTarget(target: HTMLElement | number) {
   window.scrollTo({ top, behavior: immediate ? "auto" : "smooth" });
 }
 
-/** Freezes the page behind a dialog. Calls nest. Returns the release. */
+/**
+ * Freezes the page behind a dialog. Calls nest. Returns the release, which
+ * answers true when it sent the page to an anchor followed meanwhile.
+ */
 export function lockScroll() {
   locks += 1;
   if (locks === 1) {
@@ -108,12 +119,16 @@ export function lockScroll() {
   }
   let done = false;
   return () => {
-    if (done) return;
+    if (done) return false;
     done = true;
     locks -= 1;
-    if (locks === 0) {
-      release?.();
-      release = null;
-    }
+    if (locks > 0) return false;
+    release?.();
+    release = null;
+    const next = pending;
+    pending = null;
+    if (next === null) return false;
+    scrollToTarget(next);
+    return true;
   };
 }

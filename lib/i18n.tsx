@@ -820,7 +820,12 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
 
   // Before paint: an Arabic visitor should not watch the page flip.
   useIsoLayoutEffect(() => {
-    const saved = localStorage.getItem("bm-lang") as Lang | null;
+    let saved: string | null = null;
+    try {
+      saved = localStorage.getItem("bm-lang");
+    } catch {
+      // Storage is blocked: fall back to the browser's language.
+    }
     if (saved === "ar" || saved === "en") {
       setLangState(saved);
     } else {

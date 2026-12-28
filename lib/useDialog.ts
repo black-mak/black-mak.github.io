@@ -44,8 +44,8 @@ export function useDialog<T extends HTMLElement>(open: boolean, onClose: () => v
     return () => {
       cancelAnimationFrame(raf);
       document.removeEventListener("keydown", onKey);
-      unlock();
-      back?.focus({ preventScroll: true });
+      // Following an anchor out of the dialog keeps focus at the anchor.
+      if (!unlock()) back?.focus({ preventScroll: true });
     };
   }, [open]);
 

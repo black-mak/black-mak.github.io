@@ -40,7 +40,15 @@ export function startScrub(bar: HTMLElement | null) {
     },
     { rootMargin: "10% 0px" }
   );
-  if (!calm) document.querySelectorAll<HTMLElement>("[data-parallax],[data-rise]").forEach((el) => io.observe(el));
+  const scan = () => document.querySelectorAll<HTMLElement>("[data-parallax],[data-rise]").forEach((el) => io.observe(el));
+  // Filters and lazy sections mount new media after the first pass.
+  const mo = new MutationObserver((list) => {
+    if (list.some((m) => m.addedNodes.length)) scan();
+  });
+  if (!calm) {
+    scan();
+    mo.observe(document.body, { childList: true, subtree: true });
+  }
 
   queue();
   window.addEventListener("scroll", queue, { passive: true });
@@ -48,6 +56,7 @@ export function startScrub(bar: HTMLElement | null) {
   return () => {
     cancelAnimationFrame(raf);
     io.disconnect();
+    mo.disconnect();
     window.removeEventListener("scroll", queue);
     window.removeEventListener("resize", queue);
   };
