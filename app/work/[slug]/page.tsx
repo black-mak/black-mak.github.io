@@ -22,7 +22,7 @@ export async function generateMetadata({
   const title = `${c.en.title} — BLACK-MAK`;
   const description = c.en.summary;
   const url = `${BASE}/work/${c.slug}`;
-  const image = `${BASE}${c.cover}`;
+  const image = c.cover.startsWith("http") ? c.cover : `${BASE}${c.cover}`;
   return {
     title,
     description,
