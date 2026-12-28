@@ -1,69 +1,44 @@
 "use client";
 
 import { useI18n } from "@/lib/i18n";
-import Reveal from "./Reveal";
+import Reveal from "./motion/Reveal";
+import SectionHead from "./SectionHead";
 
-const CLIENTS = [
-  { icon: "◆", label: "who.founders" },
-  { icon: "◆", label: "who.startups" },
-  { icon: "◆", label: "who.retail" },
-  { icon: "◆", label: "who.agencies" },
-  { icon: "◆", label: "who.restaurants" },
-  { icon: "◆", label: "who.creative" },
-];
+const CLIENTS = ["founders", "startups", "retail", "agencies", "restaurants", "creative"];
 
 export default function Who() {
   const { t } = useI18n();
   return (
-    <section id="who" className="section border-t border-line py-[var(--section)]">
+    <section id="who" className="section border-t border-line">
       <div className="container">
-        <Reveal>
-          <div className="mb-[clamp(2.5rem,6vw,5.2rem)] flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div>
-              <span className="eyebrow mb-4 block text-faint">{t("who.index")}</span>
-              <h2 className="display text-[clamp(2.2rem,4.6vw,3.8rem)]" dangerouslySetInnerHTML={{ __html: t("who.title") }} />
-            </div>
-            <p className="lede max-w-[46ch]">{t("who.note")}</p>
-          </div>
-        </Reveal>
+        <SectionHead index={t("who.index")} title={t("who.title")} note={t("who.note")} size="t-2" />
 
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+        <Reveal as="ul" className="flex flex-wrap gap-x-[0.5em] gap-y-1 border-t border-line pt-8 display t-2">
           {CLIENTS.map((c, i) => (
-            <Reveal key={i} delay={i * 0.04}>
-              <div className="who-card border border-line bg-surface p-6 text-center transition duration-300 hover:-translate-y-1 hover:border-line-strong">
-                <span className="who-icon block text-2xl text-faint">{c.icon}</span>
-                <span className="mt-3 block text-[0.85rem] font-bold">{t(c.label)}</span>
-              </div>
-            </Reveal>
+            <li key={c}>
+              {t(`who.${c}`)}
+              {i < CLIENTS.length - 1 ? <span className="text-faint"> /</span> : null}
+            </li>
           ))}
-        </div>
-
-        <Reveal delay={0.15}>
-          <div className="mt-10 border border-line bg-surface p-[clamp(1.2rem,3vw,2.2rem)]">
-            <strong className="block text-[0.95rem] font-bold">{t("who.fitTitle")}</strong>
-            <p className="mt-3 max-w-[72ch] text-[0.9rem] text-muted">{t("who.fit")}</p>
-          </div>
         </Reveal>
 
-        <Reveal delay={0.2}>
-          <div className="mt-10 border border-line bg-bg p-[clamp(1.2rem,3vw,2.2rem)]">
-            <strong className="block font-mono text-[0.68rem] uppercase tracking-[0.14em] text-ink">{t("who.refreshTitle")}</strong>
-            <ul className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
-              {["who.r1", "who.r2", "who.r3", "who.r4", "who.r5"].map((k) => (
-                <li key={k} className="text-[0.85rem] text-muted">
-                  <span className="me-2 text-faint">—</span>
-                  {t(k)}
+        <div className="mt-[clamp(3rem,6vw,5rem)] grid grid-cols-1 gap-x-10 gap-y-12 lg:grid-cols-12">
+          <Reveal className="lg:col-span-5">
+            <h3 className="t-3">{t("who.fitTitle")}</h3>
+            <p className="mt-4 max-w-[52ch] text-muted">{t("who.fit")}</p>
+            <p className="mt-8 max-w-[48ch] text-[1.1rem] font-bold leading-relaxed">{t("who.closing")}</p>
+          </Reveal>
+          <Reveal className="lg:col-span-6 lg:col-start-7">
+            <h3 className="font-bold">{t("who.refreshTitle")}</h3>
+            <ul className="mt-4 border-t border-line">
+              {[1, 2, 3, 4, 5].map((n) => (
+                <li key={n} className="border-b border-line py-3.5 text-muted">
+                  {t(`who.r${n}`)}
                 </li>
               ))}
             </ul>
-          </div>
-        </Reveal>
-
-        <Reveal delay={0.25}>
-          <p className="mt-10 max-w-[62ch] border-s-2 border-ink ps-5 text-[clamp(0.95rem,1.4vw,1.1rem)] font-medium leading-relaxed">
-            {t("who.closing")}
-          </p>
-        </Reveal>
+          </Reveal>
+        </div>
       </div>
     </section>
   );

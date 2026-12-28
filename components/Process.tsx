@@ -1,108 +1,53 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { useI18n } from "@/lib/i18n";
-import Reveal from "./Reveal";
-import HeadlineReveal from "./HeadlineReveal";
+import SectionHead from "./SectionHead";
 
-// ============================================================================
-// Process — five sequential steps with a scroll-linked progress spine: the
-// 01→05 numbers and the hairline between them fill as the visitor scrolls
-// through the section. The process reads sequentially — so its presentation
-// moves sequentially. Reduced-motion renders static.
-// ============================================================================
-const PROCESS = [
-  { n: "01", title: "process.1title", text: "process.1text" },
-  { n: "02", title: "process.2title", text: "process.2text" },
-  { n: "03", title: "process.3title", text: "process.3text" },
-  { n: "04", title: "process.4title", text: "process.4text" },
-  { n: "05", title: "process.5title", text: "process.5text" },
-];
+// Five real steps in a real order, so this is the one list that earns its
+// numbers. The line fills from the reading edge as the section passes; the
+// text itself is readable at all times.
+const STEPS = [1, 2, 3, 4, 5];
+
+function Step({ n, progress }: { n: number; progress: MotionValue<number> | null }) {
+  const { t } = useI18n();
+  return (
+    <li className="relative border-t border-line py-7 lg:pe-6">
+      {progress ? <Fill n={n} progress={progress} /> : null}
+      <span className="latin display t-2 block text-faint">{n}</span>
+      <h3 className="t-3 mt-[clamp(1.5rem,5vw,5rem)]">{t(`process.${n}title`)}</h3>
+      <p className="mt-3 max-w-[36ch] text-muted">{t(`process.${n}text`)}</p>
+    </li>
+  );
+}
+
+function Fill({ n, progress }: { n: number; progress: MotionValue<number> }) {
+  const scaleX = useTransform(progress, [(n - 1) / STEPS.length, n / STEPS.length], [0, 1]);
+  return (
+    <motion.span
+      aria-hidden="true"
+      style={{ scaleX }}
+      className="absolute inset-x-0 -top-px h-px origin-left bg-ink rtl:origin-right"
+    />
+  );
+}
 
 export default function Process() {
   const { t } = useI18n();
   const reduce = useReducedMotion();
-  const gridRef = useRef<HTMLDivElement>(null);
-
-  // the spine fills 0 → 1 as the grid crosses the viewport
-  const { scrollYProgress } = useScroll({
-    target: gridRef,
-    offset: ["start 0.8", "end 0.5"],
-  });
-  const spineScale = reduce ? 1 : useTransform(scrollYProgress, [0, 1], [0, 1]);
-
+  const list = useRef<HTMLOListElement>(null);
+  const { scrollYProgress } = useScroll({ target: list, offset: ["start 0.85", "end 0.6"] });
   return (
-    <section id="process" className="section border-t border-line py-[var(--section)]">
+    <section id="process" className="section border-t border-line">
       <div className="container">
-        <Reveal>
-          <div className="mb-[clamp(2.5rem,6vw,5.2rem)] flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div>
-              <span className="eyebrow mb-4 block text-faint">{t("process.index")}</span>
-              <HeadlineReveal className="display text-[clamp(3rem,7vw,7rem)]" html={t("process.title")} />
-            </div>
-            <p className="lede max-w-[42ch]">{t("process.note")}</p>
-          </div>
-        </Reveal>
-
-        <div ref={gridRef} className="relative">
-          {/* the progress spine — drawn by the scroll itself */}
-          <motion.span
-            aria-hidden="true"
-            style={{ scaleX: spineScale }}
-            className="absolute start-0 top-0 hidden h-px w-full origin-left bg-ink lg:block"
-          />
-          <span aria-hidden="true" className="absolute start-0 top-0 hidden h-px w-full bg-line lg:block" />
-
-          <div className="relative grid grid-cols-1 border-y border-line sm:grid-cols-2 lg:grid-cols-5">
-            {PROCESS.map((p, i) => (
-              <ProcessStep
-                key={p.n}
-                n={p.n}
-                title={t(p.title)}
-                text={t(p.text)}
-                index={i}
-                progress={scrollYProgress}
-                reduce={!!reduce}
-              />
-            ))}
-          </div>
-        </div>
+        <SectionHead index={t("process.index")} title={t("process.title")} note={t("process.note")} />
+        <ol ref={list} className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5">
+          {STEPS.map((n) => (
+            <Step key={n} n={n} progress={reduce ? null : scrollYProgress} />
+          ))}
+        </ol>
       </div>
     </section>
-  );
-}
-
-function ProcessStep({
-  n,
-  title,
-  text,
-  index,
-  progress,
-  reduce,
-}: {
-  n: string;
-  title: string;
-  text: string;
-  index: number;
-  progress: ReturnType<typeof useScroll>["scrollYProgress"];
-  reduce: boolean;
-}) {
-  // each step warms up as the spine passes its position
-  const start = 0.1 + index * 0.15;
-  const end = start + 0.2;
-  const opacity = useTransform(progress, [start, end], [0.35, 1]);
-
-  return (
-    <Reveal delay={index * 0.05} className="h-full">
-      <motion.div
-        style={reduce ? undefined : { opacity }}
-        className="h-full border-line p-7 transition-colors duration-300 hover:bg-surface sm:border-e lg:[&:not(:last-child)]:border-e"
-      >
-        <span className="font-mono text-faint">{n}</span>
-        <h3 className="mb-3 mt-14 text-[clamp(1.3rem,2.3vw,1.8rem)] font-bold tracking-tight">{title}</h3>
-        <p className="max-w-[22ch] text-muted">{text}</p>
-      </motion.div>
-    </Reveal>
   );
 }
