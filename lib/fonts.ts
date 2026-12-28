@@ -1,13 +1,6 @@
 import localFont from "next/font/local";
 import { IBM_Plex_Mono } from "next/font/google";
 
-// Official Soullife Signature Font provided by Muhamed Alaa
-export const soullife = localFont({
-  src: [{ path: "../public/fonts/Soullife.woff2", weight: "400", style: "normal" }],
-  variable: "--font-signature",
-  display: "swap",
-});
-
 // One font system, self-hosted via next/font — zero CDN, zero render-blocking
 // Google Fonts <link>. The Latin face is TCCC Unity (official identity
 // files, converted to woff2 from the source TTFs). Only the weights the
@@ -51,4 +44,7 @@ export const asalArabic = localFont({
   src: [{ path: "../public/fonts/asal-arabic.woff2", weight: "500", style: "normal" }],
   variable: "--font-ar",
   display: "swap",
+  // No Arial stand-in: it would catch every Latin letter in Arabic mode.
+  // Latin falls through to the brand's own face instead.
+  adjustFontFallback: false,
 });

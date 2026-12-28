@@ -1,16 +1,20 @@
 import type { Metadata, Viewport } from "next";
+import "./tw-base.css";
+import "./tokens.css";
+import "./base.css";
+import "./motion.css";
 import "./globals.css";
+import "./tw-utilities.css";
+import { motionCss } from "@/lib/motion";
 import { I18nProvider } from "@/lib/i18n";
-import { unityHeadline, unityText, plexMono, asalArabic, soullife } from "@/lib/fonts";
-import UIEffects from "@/components/UIEffects";
-import MagicLayer from "@/components/MagicLayer";
+import { unityHeadline, unityText, plexMono, asalArabic } from "@/lib/fonts";
+import MotionRoot from "@/components/motion/MotionRoot";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import WhatsAppFloat from "@/components/WhatsAppFloat";
-import SmoothScroll from "@/components/SmoothScroll";
+import Dock from "@/components/Dock";
 import CommandPalette from "@/components/CommandPalette";
 import { Analytics } from "@vercel/analytics/react";
-import { SERVICE_TIERS, fmtPrice } from "@/lib/services";
+import { SERVICE_TIERS } from "@/lib/services";
 
 export const metadata: Metadata = {
   title: "BLACK-MAK® — Logo & Visual Identity Designer | Arabic & Latin",
@@ -77,39 +81,37 @@ const servicesLd = {
   })),
 };
 
+// Runs before first paint: language, direction and theme with no flash, and a
+// once-per-session flag that lets the opening curtain play on the homepage.
+const boot = `(function(){try{var d=document.documentElement,l=localStorage.getItem('bm-lang');if(!l){l=(navigator.language||'en').toLowerCase().indexOf('ar')===0?'ar':'en';}if(l==='ar'){d.lang='ar';d.dir='rtl';}if(localStorage.getItem('bm-theme')==='light'){d.dataset.theme='light';}if(location.pathname==='/'&&!sessionStorage.getItem('bm_intro_seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.setItem('bm_intro_seen','1');d.dataset.intro='';setTimeout(function(){delete d.dataset.intro;},1600);}}catch(e){}})();`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="en"
       dir="ltr"
       suppressHydrationWarning
-      className={`${unityHeadline.variable} ${unityText.variable} ${plexMono.variable} ${asalArabic.variable} ${soullife.variable}`}
+      className={`${unityHeadline.variable} ${unityText.variable} ${plexMono.variable} ${asalArabic.variable}`}
     >
       <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              "(function(){try{var l=localStorage.getItem('bm-lang');if(!l){var n=navigator.language||'en';l=n.toLowerCase().indexOf('ar')===0?'ar':'en';}if(l==='ar'){document.documentElement.lang='ar';document.documentElement.dir='rtl';}var t=localStorage.getItem('bm-theme');if(t==='light'){document.documentElement.dataset.theme='light';}}catch(e){}})();",
-          }}
-        />
+        <style dangerouslySetInnerHTML={{ __html: motionCss }} />
+        <script dangerouslySetInnerHTML={{ __html: boot }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(servicesLd) }} />
       </head>
       <body>
         <a
-          href="#top"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-[300] focus:border focus:border-line-strong focus:bg-bg focus:px-4 focus:py-2 focus:text-ink"
+          href="#content"
+          className="sr-only focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:z-[300] focus:bg-ink focus:px-5 focus:py-3 focus:font-bold focus:text-bg"
         >
           Skip to content
         </a>
         <I18nProvider>
-          <SmoothScroll />
-          <UIEffects />
-          <MagicLayer />
+          <MotionRoot />
           <Header />
-          {children}
+          <div id="content">{children}</div>
           <Footer />
-          <WhatsAppFloat />
+          <Dock />
           <CommandPalette />
         </I18nProvider>
         {process.env.VERCEL === "1" ? <Analytics /> : null}

@@ -25,6 +25,9 @@ class SoundEngine {
 
   public click(type: "soft" | "crisp" | "pop" = "crisp") {
     if (this.muted) return;
+    // Browsers block audio and haptics before the first real gesture, and log
+    // an error when a page tries. Stay silent until there has been one.
+    if (typeof navigator !== "undefined" && navigator.userActivation?.hasBeenActive === false) return;
     try {
       const ctx = this.getContext();
       if (!ctx) return;

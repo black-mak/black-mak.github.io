@@ -48,12 +48,12 @@ export default function BrandMark({
       <svg
         viewBox={MARK_VIEWBOX}
         aria-hidden="true"
-        className={`${markClass} shrink-0 text-ink transition-colors duration-500`}
+        className={`${markClass} shrink-0 text-ink`}
       >
         <MarkPaths />
       </svg>
       {showWordmark && (
-        <span className="text-sm font-black text-ink transition-colors duration-500 sm:text-lg">
+        <span className="text-sm font-black text-ink sm:text-lg">
           BLACK-MAK
         </span>
       )}

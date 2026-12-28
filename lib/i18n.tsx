@@ -4,9 +4,15 @@ import {
   createContext,
   useContext,
   useEffect,
+  useLayoutEffect,
+  useRef,
   useState,
   useCallback,
 } from "react";
+import { flushSync } from "react-dom";
+import { viewTransition } from "./transition";
+
+const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 type Dict = Record<string, string>;
 
@@ -17,6 +23,11 @@ const EN: Dict = {
   "nav.pricing": "Pricing",
   "nav.cv": "CV",
   "nav.cta": "Start Your Project",
+  "nav.estimator": "Estimator",
+  "nav.palette": "Quick actions",
+  "nav.sound": "Interface sound",
+  "nav.menu": "Open menu",
+  "nav.close": "Close menu",
   "lang.toggle": "العربية",
 
   "hero.kicker": "BLACK-MAK® / LOGO & VISUAL IDENTITY",
@@ -475,6 +486,11 @@ const AR: Dict = {
   "nav.pricing": "الأسعار",
   "nav.cv": "السيرة",
   "nav.cta": "ابدأ مشروعك",
+  "nav.estimator": "حاسبة النطاق",
+  "nav.palette": "قائمة سريعة",
+  "nav.sound": "صوت الواجهة",
+  "nav.menu": "افتح القائمة",
+  "nav.close": "أغلق القائمة",
   "lang.toggle": "EN",
 
   "hero.kicker": "BLACK-MAK® / شعارات وهوية بصرية",
@@ -900,7 +916,7 @@ const AR: Dict = {
   "work.cta.btn": "ابدأ مشروعك",
 };
 
-type Lang = "en" | "ar";
+export type Lang = "en" | "ar";
 
 const I18nContext = createContext<{
   lang: Lang;
@@ -911,7 +927,8 @@ const I18nContext = createContext<{
 export function I18nProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLangState] = useState<Lang>("en");
 
-  useEffect(() => {
+  // Before paint: an Arabic visitor should not watch the page flip.
+  useIsoLayoutEffect(() => {
     const saved = localStorage.getItem("bm-lang") as Lang | null;
     if (saved === "ar" || saved === "en") {
       setLangState(saved);
@@ -925,13 +942,20 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
-  useEffect(() => {
+  // The boot script in the layout sets lang and dir before hydration, so this
+  // only follows real changes (the first run would undo it for Arabic).
+  const first = useRef(true);
+  useIsoLayoutEffect(() => {
+    if (first.current) {
+      first.current = false;
+      return;
+    }
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
   }, [lang]);
 
   const setLang = useCallback((l: Lang) => {
-    setLangState(l);
+    viewTransition(() => flushSync(() => setLangState(l)));
     try {
       localStorage.setItem("bm-lang", l);
     } catch {}
