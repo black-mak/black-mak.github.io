@@ -31,20 +31,15 @@ const EN: Dict = {
   "lang.toggle": "العربية",
 
   "hero.kicker": "BLACK-MAK® / LOGO & VISUAL IDENTITY",
-  "hero.usp1": "Arabic + Latin — One System",
-  "hero.usp2": "Outdoor & Large-Format Ready",
   "hero.title": "Logo & Visual Identity Design<br/><em>for brands that want to be recognized.</em>",
   "hero.lede":
     "Distinctive identities shaped by strategy, typography, and real-world application — with particular expertise in Arabic and Latin visual systems.",
   "hero.work": "View Selected Work",
   "hero.cta": "Start Your Project",
-  "hero.scroll": "Scroll to explore",
   "hero.role": "Logo & Visual Identity Designer",
   "hero.location": "Egypt",
   "hero.world": "Working worldwide",
   "hero.experience": "12+ years of practice",
-  "hero.years": "2014—2026",
-  "hero.since": "12+ years of practice",
 
   "signal.1": "01 / STRATEGY BEFORE SHAPE",
   "signal.2": "02 / BUILT FOR REAL SCALE",
@@ -52,8 +47,6 @@ const EN: Dict = {
   "signal.4": "04 / WORLDWIDE COLLABORATION",
 
   "work.index": "01 / SELECTED WORK",
-  "work.moreIndex": "MORE WORK",
-  "work.moreTitle": "More<br/><em>work.</em>",
   "work.title": "Work that holds<br/><em>its own.</em>",
   "work.note":
     "A focused selection of logo design, calligraphy, identity systems, and applied communication. Every project starts with a question: what should this mark make people feel?",
@@ -84,7 +77,6 @@ const EN: Dict = {
   "work.footer":
     "Years of designing for print, distance, and the street — experience that makes every mark work beyond the screen.",
   "work.archive": "View full archive on Behance",
-  "work.viewCase": "View Case ↗",
   "work.viewCaseStudy": "View Case Study",
   "work.viewBehance": "View in Behance",
 
@@ -95,16 +87,11 @@ const EN: Dict = {
   "scale.dragHint": "Drag across the stage — the mark follows your hand",
   "scale.markAlt": "BLACK-MAK monogram",
 
-  "statement.index": "THE POINT",
-  "statement.title":
-    "A logo is not decoration.<br/><em>It is the shortest expression of who you are.</em>",
-  "statement.cta": "Start Your Project",
 
   "work.cta.line": "Like what you see?<br/><em>Your brand deserves the same level of thinking.</em>",
   "work.cta.btn": "Start Your Project",
 
   "services.index": "04 / SERVICES",
-  "services.incLabel": "WHAT'S INCLUDED —",
   "services.title": "What I<br/><em>build.</em>",
   "services.note":
     "An independent design practice focused on logos, visual identities, calligraphy, and distinctive brand systems.",
@@ -163,7 +150,6 @@ const EN: Dict = {
   "cv.liveDesc": "Open the full interactive online CV",
   "cv.liveBanner": "Prefer the full experience? Explore the interactive online CV",
   "cv.liveCta": "Open interactive CV",
-  "about.behance": "Behance",
 
   "process.index": "06 / PROCESS",
   "process.title": "From question<br/><em>to identity.</em>",
@@ -217,8 +203,6 @@ const EN: Dict = {
   "pricing.custom": "Custom-scoped",
   "pricing.featured": "MOST COMPLETE",
   "pricing.offer": "LIMITED PROJECT CAPACITY",
-  "pricing.project": "project",
-  "pricing.investment": "Investment",
 
   "pricing.1name": "Focused Logo Project",
   "pricing.1desc": "A professional logo built to become the recognizable core of your brand.",
@@ -232,7 +216,6 @@ const EN: Dict = {
   "pricing.1c6": "Editable Source File",
   "pricing.1d": "Final Production Package",
   "pricing.1e": "1–2 weeks",
-  "pricing.1f": "Additional edits are quoted as add-ons based on scope.",
 
   "pricing.2name": "Custom Typographic / Calligraphic Mark",
   "pricing.2desc": "Custom lettering and wordmarks designed around the character of the brand.",
@@ -247,7 +230,6 @@ const EN: Dict = {
   "pricing.2c7": "Editable Source Files",
   "pricing.2d": "Final Production Files",
   "pricing.2e": "1–2 weeks",
-  "pricing.2f": "Additional edits are quoted as add-ons based on scope.",
 
   "pricing.3name": "Full Visual Identity",
   "pricing.3desc": "A complete visual system built to give the brand consistency, character, and room to grow.",
@@ -268,11 +250,7 @@ const EN: Dict = {
   "pricing.3b14": "Editable Source Files",
   "pricing.3c": "Final Production Package",
   "pricing.3d": "3–4 weeks",
-  "pricing.3e": "Additional edits are quoted as add-ons based on scope.",
 
-  "pricing.upsellQ": "Need the identity translated into digital?",
-  "pricing.upsellA": "Extend the system into a custom digital brand experience.",
-  "pricing.upsellCta": "Explore Digital Brand Experiences",
 
   "pricing.rebrand": "Rebrand projects are custom-scoped from $1,290.",
   "pricing.digital": "Digital Brand Experiences are custom-quoted from $690.",
@@ -361,38 +339,18 @@ const EN: Dict = {
     "A process shaped by years of actual client work, not just presentation projects.",
   "why.p4proof": "Practice since 2014",
 
-  "phil.index": "DESIGN PHILOSOPHY",
-  "phil.title": "A logo is not decoration.<br/><em>It is a recognition device.</em>",
-  "phil.text":
-    "The goal is not to make a mark look impressive in a presentation. The goal is to create something distinctive enough to be recognized, flexible enough to be used everywhere, and meaningful enough to belong to the business behind it.",
 
   "biling.index": "ARABIC + LATIN",
   "biling.title": "Built for Arabic.<br/>Built for Latin.<br/><em>Built to work together.</em>",
   "biling.text":
     "I design bilingual identities where Arabic and Latin calligraphy feel like one coherent visual language — not two separate systems.",
 
-  "bts.index": "06 / REAL-WORLD ESSENTIALS",
-  "bts.title": "A logo designed to work everywhere your business goes.",
-  "bts.text":
-    "Your mark should not just look good on a presentation slide. Before delivery, we ensure it performs effortlessly across the everyday places your brand actually lives:",
-  "bts.testsNote": "Tested and guaranteed for real-world commercial use.",
-  "bts.label1": "Mobile & Browser Icons",
-  "bts.label2": "Packaging & Boxes",
-  "bts.label3": "Storefronts & Signs",
-  "bts.label4": "Single-Color Print",
-  "bts.label5": "Distant Recognition",
-  "bts.hint1": "Crystal clear on small phone screens and browser tabs, without losing its shape.",
-  "bts.hint2": "Prints cleanly on product boxes, shipping cartons, and paper bags without ink blur.",
-  "bts.hint3": "Commands attention on outdoor building signs, storefronts, and 3D letters.",
-  "bts.hint4": "Looks bold and sharp in solid black & white, with zero need for complex effects.",
-  "bts.hint5": "Instantly recognized from across the street or from a passing car in a second.",
 
   "contact.index": "11 / START A BRAND PROJECT",
   "contact.title": "Have a brand worth building?",
   "contact.titleEm": "Let's give it an identity that can carry it forward.",
   "contact.note":
     "Tell me what you're building, where you are now, and what needs to change. I'll review the brief and recommend the right scope before we begin.",
-  "contact.pricingCta": "Know what you need? Send the brief. I'll take it from there.",
   "contact.qual": "BLACK-MAK is built for focused, collaborative projects and clients who value thoughtful design.",
   "contact.qualTitle": "A note on project fit",
   "contact.callTitle": "Not ready for a full brief?",
@@ -409,7 +367,6 @@ const EN: Dict = {
   "contact.email": "Email",
   "contact.behance": "Behance",
   "contact.pdf": "Download portfolio (PDF)",
-  "form.intro": "PROJECT INQUIRY",
   "form.help": "Tell me enough to understand the shape of the problem.",
   "form.name": "Name *",
   "form.namePh": "Your name",
@@ -427,7 +384,6 @@ const EN: Dict = {
   "form.opt5": "Digital Brand Experience",
   "form.opt6": "Other",
   "form.budget": "Estimated Investment",
-  "form.budgetLead": "I'm ready to invest in a professional identity",
   "form.budgetOpt2": "$300–$600",
   "form.budgetOpt3": "$600–$1,500",
   "form.budgetOpt4": "$1,500+",
@@ -436,7 +392,6 @@ const EN: Dict = {
   "form.msgPh": "A sentence or two about the brand, the goal, and why now.",
   "form.submit": "Send inquiry",
   "form.sending": "Sending…",
-  "form.sent": "Thanks — opening WhatsApp with your brief.",
   "form.sentTitle": "Brief received.",
   "form.sentBody":
     "Your inquiry has been recorded. Want a faster reply? Continue the conversation on WhatsApp with your brief prefilled — or just wait, I'll get back to you by email.",
@@ -458,18 +413,7 @@ const EN: Dict = {
   "case.more": "More work",
   "case.prev": "Previous",
   "case.next": "Next",
-  "case.survival": "The five survival tests",
-  "case.survivalIndex": "DESIGNED BEYOND THE SCREEN — FIVE TESTS",
-  "case.survivalNote":
-    "Every mark is tested at 24px, in monochrome, on packaging, on signage, and from a distance — before it leaves the studio.",
-  "case.t1": "24px — Favicon",
-  "case.t2": "Monochrome",
-  "case.t3": "Packaging",
-  "case.t4": "Signage",
-  "case.t5": "Distance",
 
-  "wa.msg":
-    "Hello BLACK-MAK, I'd like to start a project. Here's a short brief: ",
 
   "seo.eyebrow": "THE STUDIO",
   "seo.title": "See the system<br/><em>at work.</em>",
@@ -494,20 +438,15 @@ const AR: Dict = {
   "lang.toggle": "EN",
 
   "hero.kicker": "BLACK-MAK® / شعارات وهوية بصرية",
-  "hero.usp1": "عربي + لاتيني — نظام واحد",
-  "hero.usp2": "جاهز للوحات والصيغ الكبيرة",
   "hero.title": "تصميم شعارات وهوية بصرية<br/><em>للعلامات التي تريد أن تُعرَف.</em>",
   "hero.lede":
     "هويات مميزة تتشكّل حول الاستراتيجية والتايبوغرافي والتطبيق الواقعي — مع خبرة خاصة في الأنظمة البصرية العربية واللاتينية.",
   "hero.work": "استعرض الأعمال المختارة",
   "hero.cta": "ابدأ مشروعك",
-  "hero.scroll": "مرّر للاستكشاف",
   "hero.role": "مصمم شعارات وهوية بصرية",
   "hero.location": "مصر",
   "hero.world": "أعمل مع عملاء حول العالم",
   "hero.experience": "أكثر من 12 سنة خبرة",
-  "hero.years": "2014—2026",
-  "hero.since": "أكثر من 12 سنة خبرة",
 
   "signal.1": "01 / الاستراتيجية قبل الشكل",
   "signal.2": "02 / مصممة للمقاسات الحقيقية",
@@ -515,8 +454,6 @@ const AR: Dict = {
   "signal.4": "04 / تعاون حول العالم",
 
   "work.index": "01 / أعمال مختارة",
-  "work.moreIndex": "أعمال أخرى",
-  "work.moreTitle": "أعمال<br/><em>أخرى.</em>",
   "work.title": "أعمال تثبت<br/><em>حضورها.</em>",
   "work.note":
     "مختارات مركّزة من تصميم الشعارات، والكاليجرافي، وأنظمة الهوية، والتواصل البصري التطبيقي. كل مشروع يبدأ بسؤال واحد: ما الذي يجب أن تُشعر به هذه العلامة الناس؟",
@@ -547,7 +484,6 @@ const AR: Dict = {
   "work.footer":
     "سنوات من التصميم للطباعة، والمسافات، والشارع — خبرة تجعل كل علامة تعمل خارج الشاشة أيضًا.",
   "work.archive": "شاهد الأرشيف الكامل على Behance",
-  "work.viewCase": "شاهد المشروع ↗",
   "work.viewCaseStudy": "دراسة الحالة",
   "work.viewBehance": "عرض في بيهانس",
 
@@ -558,13 +494,10 @@ const AR: Dict = {
   "scale.dragHint": "اسحب عبر المسرح — العلامة تتبع يدك",
   "scale.markAlt": "مونوجرام بلاك-ماك",
 
-  "statement.index": "الفكرة",
 "statement.title":
     "الشعار ليس زينة.<br/><em>إنه أقصر تعبير ممكن عن من أنت.</em>",
-  "statement.cta": "ابنِ علامتك",
 
   "services.index": "04 / الخدمات",
-  "services.incLabel": "ما يشمله —",
   "services.title": "ما الذي<br/><em>أبنيه.</em>",
   "services.note": "ممارسة تصميم مستقلة متخصصة في الشعارات والهويات البصرية والكاليجرافي وأنظمة العلامات المميزة.",
   "services.s1name": "تصميم شعار",
@@ -615,7 +548,6 @@ const AR: Dict = {
   "cv.liveDesc": "افتح السيرة الذاتية التفاعلية كاملة",
   "cv.liveBanner": "تفضّل التجربة الكاملة؟ استكشف السيرة الذاتية التفاعلية",
   "cv.liveCta": "افتح السيرة التفاعلية",
-  "about.behance": "Behance",
 
   "process.index": "06 / العملية",
   "process.title": "من سؤال<br/><em>إلى هوية.</em>",
@@ -660,8 +592,6 @@ const AR: Dict = {
   "pricing.custom": "يُسعَّر مخصصًا",
   "pricing.featured": "الأكثر اكتمالًا",
   "pricing.offer": "سعة مشاريع محدودة",
-  "pricing.project": "مشروع",
-  "pricing.investment": "استثمار",
 
   "pricing.1name": "مشروع شعار مركّز",
   "pricing.1desc": "شعار احترافي يُبنى ليصبح جوهر العلامة التجارية المُعترف بها.",
@@ -675,7 +605,6 @@ const AR: Dict = {
   "pricing.1c6": "ملف المصدر القابل للتعديل",
   "pricing.1d": "حزمة الإنتاج النهائية",
   "pricing.1e": "1–2 أسبوع",
-  "pricing.1f": "التعديلات الإضافية تُسعَّر كإضافة حسب النطاق.",
 
   "pricing.2name": "مارك تايبوغرافي / كاليجرافي مخصص",
   "pricing.2desc": "حروف وكلمات مصممة مخصصًا حول طبيعة العلامة التجارية.",
@@ -690,7 +619,6 @@ const AR: Dict = {
   "pricing.2c7": "ملفات المصدر القابلة للتعديل",
   "pricing.2d": "ملفات الإنتاج النهائية",
   "pricing.2e": "1–2 أسبوع",
-  "pricing.2f": "التعديلات الإضافية تُسعَّر كإضافة حسب النطاق.",
 
   "pricing.3name": "هوية بصرية كاملة",
   "pricing.3desc": "نظام بصري متكامل يمنح العلامة التجارية الاتساق والشخصية وفرصة للنمو.",
@@ -711,11 +639,7 @@ const AR: Dict = {
   "pricing.3b14": "ملفات المصدر القابلة للتعديل",
   "pricing.3c": "حزمة الإنتاج النهائية",
   "pricing.3d": "3–4 أسابيع",
-  "pricing.3e": "التعديلات الإضافية تُسعَّر كإضافة حسب النطاق.",
 
-  "pricing.upsellQ": "تحتاج الهوية مترجمة إلى الرقمي؟",
-  "pricing.upsellA": "امتد النظام إلى تجربة رقمية مخصصة للعلامة.",
-  "pricing.upsellCta": "استكشف التجارب الرقمية للعلامة",
 
   "pricing.rebrand": "مشاريع إعادة التصميم تُسعَّر مخصصًا من $1,290.",
   "pricing.digital": "التجارب الرقمية للعلامة تُسعَّر مخصصًا من $690.",
@@ -789,7 +713,6 @@ const AR: Dict = {
   "contact.email": "البريد",
   "contact.pdf": "حمّل البروفايل (PDF)",
   "contact.behance": "Behance",
-  "form.intro": "استفسار مشروع",
   "form.help": "أخبرني ما يكفي لفهم شكل المشكلة.",
   "form.name": "الاسم *",
   "form.namePh": "اسمك",
@@ -810,7 +733,6 @@ const AR: Dict = {
   "contact.fit3": "أنت مستعد للتعاون",
   "contact.fit4": "تحتاج هوية قادرة على النمو",
   "contact.notFit": "غير مناسب لطلبات الشعار السريعة أو الهوية القالبية.",
-  "contact.pricingCta": "تعرف ما تحتاجه؟ أرسل البريف وأنا أكمل من هناك.",
   "form.company": "الشركة / العلامة",
   "form.companyPh": "اسم نشاطك أو علامتك",
   "form.opt1": "شعار",
@@ -820,7 +742,6 @@ const AR: Dict = {
   "form.opt5": "تجربة رقمية للعلامة",
   "form.opt6": "أخرى",
   "form.budget": "الاستثمار المتوقع",
-  "form.budgetLead": "أنا مستعد للاستثمار في هوية احترافية",
   "form.budgetOpt2": "$300–$600",
   "form.budgetOpt3": "$600–$1,500",
   "form.budgetOpt4": "$1,500+",
@@ -829,7 +750,6 @@ const AR: Dict = {
   "form.msgPh": "جملة أو اثنتان عن العلامة والهدف ولماذا الآن.",
   "form.submit": "أرسل الاستفسار",
   "form.sending": "جارٍ الإرسال…",
-  "form.sent": "شكرًا — نفتح واتساب مع ملخّصك.",
   "form.sentTitle": "تم استلام البريف.",
   "form.sentBody":
     "تم تسجيل استفسارك. تريد ردًا أسرع؟ أكمل المحادثة على واتساب مع ملخّصك جاهزًا — أو انتظر، سأرد عليك عبر البريد.",
@@ -851,17 +771,7 @@ const AR: Dict = {
   "case.more": "مشاريع أخرى",
   "case.prev": "السابق",
   "case.next": "التالي",
-  "case.survival": "اختبارات البقاء الخمسة",
-  "case.survivalIndex": "مصمَّم ما وراء الشاشة — خمسة اختبارات",
-  "case.survivalNote":
-    "كل علامة تُختبر عند 24 بكسل، وبأحادي اللون، وعلى التغليف، وعلى اللوحات، ومن مسافة — قبل أن تغادر الاستوديو.",
-  "case.t1": "24 بكسل — أيقونة",
-  "case.t2": "أحادي اللون",
-  "case.t3": "التغليف",
-  "case.t4": "اللوحات",
-  "case.t5": "المسافة",
 
-  "wa.msg": "مرحبًا محمد، وجدت BLACK-MAK وأود مناقشة مشروع علامة. إليك ملخص موجز: ",
 
   "seo.eyebrow": "الاستوديو",
   "seo.title": "شاهد النظام<br/><em>وهو يعمل.</em>",
@@ -886,31 +796,12 @@ const AR: Dict = {
   "why.p3proof": "خبرة اللوحات والصيغ الكبيرة",
   "why.p4proof": "ممارسة منذ 2014",
 
-  "phil.index": "فلسفة التصميم",
-  "phil.title": "الشعار ليس زينة.<br/><em>إنه أداة تعريف.</em>",
-  "phil.text":
-    "الهدف ليس أن تبدو العلامة مبهرة في عرض تقديمي. الهدف هو خلق شيء مميز بما يكفي ليُتعرف عليه، ومرن بما يكفي ليُستخدم في كل مكان، وذو معنى بما يكفي لينتمي إلى العمل الذي يقف خلفه.",
 
   "biling.index": "عربي + لاتيني",
   "biling.title": "مبني للعربية.<br/>مبني للاتينية.<br/><em>مبني ليعملا معًا.</em>",
   "biling.text":
     "أصمم هويات ثنائية اللغة حيث يبدو الكاليجرافي العربي واللاتيني لغة بصرية واحدة متماسكة — لا نظامين منفصلين.",
 
-  "bts.index": "٠٦ / في عالم الواقع",
-  "bts.title": "شعار مصمم ليعمل في كل مكان يذهب إليه مشروعك.",
-  "bts.text":
-    "الشعار الناجح لا يقتصر دوره على شاشة العرض فقط. قبل تسليم أي علامة، نتأكد أنها تعمل بكفاءة وسهولة في كافة الاستخدامات الواقعية لمشروعك:",
-  "bts.testsNote": "تم اختباره ومضمون للجودة في كافة الاستخدامات التجارية الفعلية.",
-  "bts.label1": "أيقونات الموبايل والمتصفح",
-  "bts.label2": "العلب وأكياس التغليف",
-  "bts.label3": "واجهات المتاجر واللافتات",
-  "bts.label4": "الطباعة بلون واحد",
-  "bts.label5": "التمييز السريع من بعيد",
-  "bts.hint1": "واضح ومقروء تماماً في أصغر شاشات الهواتف وتبويب المتصفح دون أن يفقد ملامحه.",
-  "bts.hint2": "ينطبع بنقاء واحترافية على علب المنتجات، أكياس الشحن، والكرتون دون تلطيخ.",
-  "bts.hint3": "حضور فخم وواضح على لافتات المتاجر الخارجية، واجهات المباني، والحروف البارزة.",
-  "bts.hint4": "قوي وثابت حتى بالحبر الأسود الخالص دون الحاجة لألوان أو مؤثرات معقدة.",
-  "bts.hint5": "سهل التعرف والتذكر من أول نظرة، حتى للمشاة وحركة السيارات في الشارع.",
 
   "work.cta.line": "أعجبك ما ترى؟<br/><em>علامتك تستحق نفس مستوى التفكير.</em>",
   "work.cta.btn": "ابدأ مشروعك",
