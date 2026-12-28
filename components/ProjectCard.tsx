@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useI18n } from "@/lib/i18n";
 import type { Project } from "@/lib/projects";
 import { sound } from "@/lib/sound";
-import Parallax from "./motion/Parallax";
+import Cover from "./Cover";
 import Reveal from "./motion/Reveal";
 import TransitionLink from "./motion/TransitionLink";
 import { Go } from "./motion/Icon";
@@ -41,7 +41,7 @@ export default function ProjectCard({
           className="block"
         >
           <div data-tilt data-vt className="bg-surface">
-            <Parallax className={aspect} amount={4}>
+            <Cover frame={p.frame} className={aspect} amount={4}>
               <Image
                 src={p.img}
                 alt=""
@@ -51,7 +51,7 @@ export default function ProjectCard({
                 referrerPolicy="no-referrer"
                 className="h-full w-full object-cover"
               />
-            </Parallax>
+            </Cover>
           </div>
         </TransitionLink>
       </Reveal>

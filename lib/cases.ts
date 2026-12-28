@@ -330,7 +330,7 @@ export const CASES: CaseStudy[] = [
   },
   {
     "slug": "makeen",
-    "cover": "/images/work/makeen/makeen-calligraphy.jpg",
+    "cover": "/images/work/makeen/makeen-sheet.jpg",
     "gallery": [
       "https://mir-s3-cdn-cf.behance.net/project_modules/2800_webp/2c12f5224445345.680ae7c34fff2.jpg",
       "https://mir-s3-cdn-cf.behance.net/project_modules/2800_webp/091703224445345.680ae7c35135a.jpg",

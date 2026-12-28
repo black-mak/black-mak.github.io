@@ -21,17 +21,18 @@ const FILTERS: { id: Filter; en: string; ar: string }[] = [
 ];
 const inFilter = (f: Filter) => PROJECTS.filter((p) => f === "all" || p.category === f);
 
-// The unfiltered view is paced like a printed book: one plate alone, then
-// uneven pairs, then one wide plate to close.
+// The unfiltered view is paced like a printed book: uneven pairs around the
+// scale test, then one wide plate to close.
 const WIDE = "100vw";
+const DROP = "lg:mt-[clamp(4rem,10vw,10rem)]";
 const LAYOUT = [
-  { span: "lg:col-span-12", aspect: "aspect-[4/3] sm:aspect-[16/9]", sizes: WIDE },
   { span: "lg:col-span-7", aspect: "aspect-[4/3]", sizes: "(max-width: 1024px) 100vw, 58vw" },
-  { span: "lg:col-span-5 lg:mt-[clamp(4rem,10vw,10rem)]", aspect: "aspect-[4/3] lg:aspect-[4/5]", sizes: "(max-width: 1024px) 100vw, 42vw" },
-  { span: "lg:col-span-5", aspect: "aspect-[4/3] lg:aspect-[4/5]", sizes: "(max-width: 1024px) 100vw, 42vw" },
-  { span: "lg:col-span-7 lg:mt-[clamp(4rem,10vw,10rem)]", aspect: "aspect-[4/3]", sizes: "(max-width: 1024px) 100vw, 58vw" },
+  { span: `lg:col-span-5 ${DROP}`, aspect: "aspect-[4/3]", sizes: "(max-width: 1024px) 100vw, 42vw" },
+  { span: "lg:col-span-5 lg:col-start-3", aspect: "aspect-[4/3] lg:aspect-[4/5]", sizes: "(max-width: 1024px) 100vw, 42vw" },
+  { span: "lg:col-span-7", aspect: "aspect-[4/3]", sizes: "(max-width: 1024px) 100vw, 58vw" },
+  { span: `lg:col-span-5 ${DROP}`, aspect: "aspect-[4/3] lg:aspect-[4/5]", sizes: "(max-width: 1024px) 100vw, 42vw" },
   { span: "lg:col-span-6", aspect: "aspect-[4/3]", sizes: "(max-width: 1024px) 100vw, 50vw" },
-  { span: "lg:col-span-6", aspect: "aspect-[4/3]", sizes: "(max-width: 1024px) 100vw, 50vw" },
+  { span: `lg:col-span-6 ${DROP}`, aspect: "aspect-[4/3]", sizes: "(max-width: 1024px) 100vw, 50vw" },
   { span: "lg:col-span-12", aspect: "aspect-[4/3] sm:aspect-[21/9]", sizes: WIDE },
 ];
 const GRID = "grid gap-x-[clamp(1.5rem,3vw,3rem)] gap-y-[clamp(3.5rem,7vw,7rem)] lg:grid-cols-12";
