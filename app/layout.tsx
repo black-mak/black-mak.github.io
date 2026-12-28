@@ -20,9 +20,9 @@ export const metadata: Metadata = {
   title: "BLACK-MAK® — Logo & Visual Identity Designer | Arabic & Latin",
   description:
     "BLACK-MAK® is an independent logo and visual identity practice by Muhamed Alaa Elbank, specializing in Arabic & Latin typography, calligraphy, identity systems, and real-world brand applications.",
-  metadataBase: new URL("https://black-mak.vercel.app/"),
+  metadataBase: new URL("https://black-mak.github.io/"),
   alternates: {
-    canonical: "https://black-mak.vercel.app/",
+    canonical: "https://black-mak.github.io/",
   },
   robots: { index: true, follow: true },
   openGraph: {
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     description:
       "Marks with meaning. Identity systems built for real-world scale, clarity, and character.",
     type: "website",
-    url: "https://black-mak.vercel.app/",
+    url: "https://black-mak.github.io/",
     locale: "en_US",
     siteName: "BLACK-MAK",
   },
@@ -53,8 +53,8 @@ const jsonLd = {
   "@type": "Person",
   name: "Muhamed Alaa Elbank",
   alternateName: "BLACK-MAK",
-  url: "https://black-mak.vercel.app/",
-  image: "https://black-mak.vercel.app/profile.webp",
+  url: "https://black-mak.github.io/",
+  image: "https://black-mak.github.io/profile.webp",
   jobTitle: "Logo & Visual Identity Designer",
   email: "makeenmuhamed31@gmail.com",
   telephone: "+201002462821",
@@ -63,7 +63,7 @@ const jsonLd = {
     "https://www.behance.net/Muhmed-alaa-el-bank",
     "https://www.instagram.com/muhamedalaaelbank/",
 
-    "https://muhamed-cv.vercel.app/",
+    "https://black-mak.github.io/cv/",
   ],
   knowsAbout: ["Logo Design", "Brand Identity", "Typography", "Arabic Calligraphy", "Visual Identity"],
   knowsLanguage: ["ar", "en"],

@@ -20,14 +20,14 @@ export default function Services() {
             <Reveal as="li" key={s.id} className="border-b border-line">
               <a
                 href="#start-a-project"
-                className="row-hover group grid grid-cols-1 gap-x-10 gap-y-4 py-[clamp(1.75rem,3vw,2.75rem)] lg:grid-cols-12"
+                className="row-hover group grid grid-cols-1 gap-x-10 gap-y-4 py-[clamp(1.4rem,2.4vw,2.1rem)] lg:grid-cols-12"
               >
-                <h3 className="t-row display lg:col-span-5">{t(s.nameKey)}</h3>
+                <h3 className="font-sans text-[clamp(1.2rem,1.7vw,1.6rem)] font-bold leading-snug tracking-[-0.015em] lg:col-span-5">{t(s.nameKey)}</h3>
                 <div className="lg:col-span-5">
-                  <p className="max-w-[58ch] text-muted">{t(s.descKey)}</p>
-                  <p className="mt-3 max-w-[58ch] text-[0.95rem]">{t(s.incKey)}</p>
+                  <p className="max-w-[58ch] text-[0.95rem] leading-relaxed text-muted">{t(s.descKey)}</p>
+                  <p className="mt-2 max-w-[58ch] text-[0.875rem] leading-relaxed text-ink/90">{t(s.incKey)}</p>
                 </div>
-                <p className="flex items-start justify-between gap-4 font-bold lg:col-span-2 lg:justify-end">
+                <p className="flex items-start justify-between gap-4 text-[0.95rem] font-bold lg:col-span-2 lg:justify-end">
                   <span className="tabular-nums">
                     {s.from !== null ? `${t("pricing.starting")} ${fmtPrice(s.from)}` : t("pricing.custom")}
                   </span>
@@ -37,7 +37,7 @@ export default function Services() {
             </Reveal>
           ))}
         </ul>
-        <p className="mt-8 max-w-[72ch] text-[0.95rem] text-muted">{t("services.built")}</p>
+        <p className="mt-6 max-w-[72ch] text-[0.9rem] text-muted">{t("services.built")}</p>
       </div>
     </section>
   );

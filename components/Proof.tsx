@@ -14,13 +14,13 @@ export default function Proof() {
       <div className="container">
         <SectionHead index={t("proof.index")} title={t("proof.title")} note={t("proof.note")} />
 
-        <div className="grid grid-cols-1 gap-x-10 gap-y-12 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-x-10 gap-y-10 lg:grid-cols-3">
           {[1, 2, 3].map((n, i) => (
-            <Reveal as="figure" key={n} delay={i * STAGGER.item} className="flex flex-col border-t border-line-strong pt-7">
-              <blockquote className="flex-1 text-[clamp(1.15rem,1.55vw,1.45rem)] font-bold leading-snug">
+            <Reveal as="figure" key={n} delay={i * STAGGER.item} className="flex flex-col border-t border-line-strong pt-6">
+              <blockquote className="flex-1 text-[clamp(0.95rem,1.15vw,1.08rem)] font-normal leading-[1.65] text-ink/90">
                 {t(`proof.${n}quote`)}
               </blockquote>
-              <figcaption className="label mt-7">{t(`proof.${n}role`)}</figcaption>
+              <figcaption className="label mt-5">{t(`proof.${n}role`)}</figcaption>
             </Reveal>
           ))}
         </div>
