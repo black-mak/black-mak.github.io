@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { CASES } from "@/lib/cases";
+import { LAUNCH_READY } from "@/lib/cortex";
 
 export const dynamic = "force-static";
 
@@ -25,6 +26,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: BASE + "/arabic-logo-design", priority: 0.9, changeFrequency: "monthly" as const },
     { url: BASE + "/calligraphic-wordmark", priority: 0.9, changeFrequency: "monthly" as const },
     { url: BASE + "/bilingual-brand-identity", priority: 0.9, changeFrequency: "monthly" as const },
+    // Joins once every placeholder on the page is filled.
+    ...(LAUNCH_READY ? [{ url: BASE + "/mak-cortex", priority: 0.9, changeFrequency: "monthly" as const }] : []),
   ].map((p) => ({ ...p, lastModified: new Date() }));
 
   return [home, ...seo, ...cases];
