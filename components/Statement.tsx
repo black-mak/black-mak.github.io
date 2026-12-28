@@ -1,22 +1,19 @@
 "use client";
 
 import { useI18n } from "@/lib/i18n";
-import Reveal from "./Reveal";
+import Headline from "./motion/Headline";
+import { Go } from "./motion/Icon";
 
 export default function Statement() {
   const { t } = useI18n();
   return (
-    <section className="section border-y border-line bg-surface py-[clamp(4rem,9vw,8rem)]">
-      <div className="container flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
-        <Reveal>
-          <h2 className="display max-w-[24ch] text-[clamp(2rem,4.8vw,5rem)]" dangerouslySetInnerHTML={{ __html: t("work.cta.line") }} />
-        </Reveal>
-        <Reveal delay={0.1}>
-          <a href="#start-a-project" className="btn btn-light shrink-0">
-            <span>{t("work.cta.btn")}</span>
-            <span>↗</span>
-          </a>
-        </Reveal>
+    <section className="section border-t border-line">
+      <div className="container flex flex-col items-start gap-10 lg:flex-row lg:items-end lg:justify-between">
+        <Headline className="t-1 max-w-[17ch]" html={t("work.cta.line")} />
+        <a href="#start-a-project" data-magnetic className="btn btn-light shrink-0">
+          {t("work.cta.btn")}
+          <Go />
+        </a>
       </div>
     </section>
   );

@@ -4,19 +4,15 @@ import { useI18n } from "@/lib/i18n";
 
 export default function SignalStrip() {
   const { t } = useI18n();
-  const items = [t("signal.1"), t("signal.2"), t("signal.3"), t("signal.4")];
   return (
     <section aria-label="BLACK-MAK facts" className="border-y border-line bg-surface">
-      <div className="container grid grid-cols-2 gap-4 py-5 text-faint md:grid-cols-4">
-        {items.map((s, i) => (
-          <span
-            key={i}
-            className="border-line-strong font-mono text-[0.58rem] uppercase tracking-[0.16em] md:border-e md:pe-4 last:border-e-0"
-          >
-            {s}
-          </span>
+      <ul className="container grid grid-cols-1 gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
+        {["signal.1", "signal.2", "signal.3", "signal.4"].map((k) => (
+          <li key={k} className="label border-line py-3 max-sm:border-b max-sm:last:border-b-0 sm:py-5">
+            {t(k)}
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   );
 }
