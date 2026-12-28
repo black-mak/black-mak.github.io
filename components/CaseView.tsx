@@ -6,9 +6,10 @@ import { useCallback, useState } from "react";
 import { CASES, getCase } from "@/lib/cases";
 import { useI18n } from "@/lib/i18n";
 import { STAGGER } from "@/lib/motion";
+import { PROJECTS } from "@/lib/projects";
+import Cover from "./Cover";
 import Headline from "./motion/Headline";
 import { Go } from "./motion/Icon";
-import Parallax from "./motion/Parallax";
 import Reveal from "./motion/Reveal";
 import TransitionLink from "./motion/TransitionLink";
 
@@ -22,11 +23,15 @@ export default function CaseView({ slug }: { slug: string }) {
   const { lang, t } = useI18n();
   const [plate, setPlate] = useState<number | null>(null);
   const [zoomed, setZoomed] = useState(false);
+  // Plates live on Behance. If one is taken down there, the page closes the gap
+  // instead of showing a broken image; the address stays in lib/cases.
+  const [gone, setGone] = useState<readonly string[]>([]);
   const onIndex = useCallback((i: number | null) => setPlate(i), []);
   const c = getCase(slug);
   if (!c) return null;
 
   const d = c[lang];
+  const plates = c.gallery.filter((src) => !gone.includes(src));
   const at = CASES.findIndex((x) => x.slug === slug);
   const near = [
     { c: CASES[(at - 1 + CASES.length) % CASES.length], label: t("case.prev") },
@@ -56,7 +61,11 @@ export default function CaseView({ slug }: { slug: string }) {
 
       <div className="container mt-[clamp(1rem,2vw,2rem)]">
         <div style={{ viewTransitionName: "case-cover" }}>
-          <Parallax className="aspect-[4/3] bg-surface sm:aspect-[16/9]" amount={5}>
+          <Cover
+            frame={PROJECTS.find((p) => p.slug === slug)?.frame}
+            className="aspect-[4/3] bg-surface sm:aspect-[16/9]"
+            amount={5}
+          >
             <Image
               src={c.cover}
               alt={d.title}
@@ -67,7 +76,7 @@ export default function CaseView({ slug }: { slug: string }) {
               sizes="(max-width: 1440px) 94vw, 1440px"
               className="h-full w-full object-cover"
             />
-          </Parallax>
+          </Cover>
         </div>
       </div>
 
@@ -92,8 +101,8 @@ export default function CaseView({ slug }: { slug: string }) {
 
       <section className="container pb-[var(--section)]" aria-label={t("work.index")}>
         <div className="grid grid-cols-1 items-center gap-[clamp(0.75rem,1.6vw,1.75rem)] sm:grid-cols-2">
-          {c.gallery.map((src, i) => {
-            const wide = isWide(i, c.gallery.length);
+          {plates.map((src, i) => {
+            const wide = isWide(i, plates.length);
             return (
               <Reveal key={src} kind="cut" delay={wide ? 0 : ((i % 5) % 2 === 1 ? 0 : 1) * STAGGER.line} className={wide ? "sm:col-span-2" : ""}>
                 <button
@@ -112,6 +121,7 @@ export default function CaseView({ slug }: { slug: string }) {
                     width={1400}
                     height={875}
                     referrerPolicy="no-referrer"
+                    onError={() => setGone((g) => (g.includes(src) ? g : [...g, src]))}
                     sizes={wide ? "(max-width: 1440px) 94vw, 1440px" : "(max-width: 640px) 94vw, 47vw"}
                     className="w-full"
                   />
@@ -150,7 +160,7 @@ export default function CaseView({ slug }: { slug: string }) {
         ))}
       </nav>
 
-      {zoomed ? <Lightbox images={c.gallery} index={plate} title={d.title} onIndex={onIndex} /> : null}
+      {zoomed ? <Lightbox images={plates} index={plate} title={d.title} onIndex={onIndex} /> : null}
     </article>
   );
 }
