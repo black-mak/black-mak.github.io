@@ -150,6 +150,10 @@ ol {
 [lang="ar"] :is(body, .display, .label, .mono, .btn, .font-mono, .font-sans, input, select, textarea) {
   font-family: var(--font-ar), var(--font-body), Arial, sans-serif;
 }
+/* A Latin name inside an Arabic headline keeps the Latin headline cut. */
+[lang="ar"] .display {
+  font-family: var(--font-ar), var(--font-signate), Arial, sans-serif;
+}
 [lang="ar"] body {
   font-size: 17px;
   line-height: 1.75;
