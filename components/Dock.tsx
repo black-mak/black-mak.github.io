@@ -10,10 +10,14 @@ import { Go } from "./motion/Icon";
 const WHATSAPP =
   "https://wa.me/201002462821?text=Hi%20Muhamed%2C%20I%20found%20BLACK-MAK%20and%20I%27d%20like%20to%20discuss%20a%20branding%20project.";
 
+// Sections with prices or fields near the corner the dock sits in.
+const CLEAR = ["estimator", "pricing"];
+
 /**
  * The one floating control. It replaces three that used to sit on top of each
  * other (WhatsApp, the project button and the quick-actions pill). It arrives
- * after the hero and leaves when the visitor reaches the form.
+ * after the hero and steps aside wherever a price, a field or the form would
+ * sit under it. Phones get the WhatsApp button alone; the menu has the rest.
  */
 export default function Dock() {
   const { t } = useI18n();
@@ -24,9 +28,14 @@ export default function Dock() {
     let raf = 0;
     const read = () => {
       raf = 0;
+      const vh = window.innerHeight;
+      const inTheWay = CLEAR.some((id) => {
+        const r = document.getElementById(id)?.getBoundingClientRect();
+        return r ? r.top < vh && r.bottom > vh * 0.75 : false;
+      });
       const form = document.getElementById("start-a-project");
-      const atForm = form ? form.getBoundingClientRect().top < window.innerHeight * 0.8 : false;
-      setShow(window.scrollY > window.innerHeight * 0.7 && !atForm);
+      const past = form ? form.getBoundingClientRect().top < vh : false;
+      setShow(window.scrollY > vh * 0.7 && !inTheWay && !past);
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(read);
@@ -49,7 +58,7 @@ export default function Dock() {
         show ? "" : "translate-y-6 opacity-0"
       }`}
     >
-      <TransitionLink href="/#start-a-project" onClick={() => sound.click("crisp")} className="btn btn-light">
+      <TransitionLink href="/#start-a-project" onClick={() => sound.click("crisp")} className="btn btn-light max-sm:hidden">
         {t("nav.cta")}
         <Go />
       </TransitionLink>
