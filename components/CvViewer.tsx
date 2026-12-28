@@ -75,7 +75,7 @@ export default function CvViewer({ open, onClose }: { open: boolean; onClose: ()
           )}
         </div>
         <a
-          href="https://black-mak.github.io/cv/"
+          href="https://black-mak.github.io/muhamed-cv/"
           target="_blank"
           rel="noopener noreferrer"
           className="flex items-center justify-between gap-4 border-t border-line px-4 py-4 transition-colors hover:bg-surface sm:px-6"

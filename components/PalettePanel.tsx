@@ -73,7 +73,7 @@ export default function PalettePanel({ open, onClose }: { open: boolean; onClose
       run: visit(`https://wa.me/201017799516?text=${encodeURIComponent("Hello BLACK-MAK Studio, I would like to discuss a brand identity project.")}`),
     },
     { id: "behance", en: "Official Behance Portfolio", ar: "معرض الأعمال الرسمي على بيهانس", hintEn: "Full case studies & archive", hintAr: "دراسات الحالة الكاملة والأرشيف", run: visit("https://www.behance.net/Muhmed-alaa-el-bank") },
-    { id: "cv", en: "Designer Dossier & Personal CV", ar: "السيرة الذاتية وملف المصمم الشخصي", hintEn: "Interactive Swiss portfolio", hintAr: "الملف التفاعلي الموثق", run: visit("https://black-mak.github.io/cv/") },
+    { id: "cv", en: "Designer Dossier & Personal CV", ar: "السيرة الذاتية وملف المصمم الشخصي", hintEn: "Interactive Swiss portfolio", hintAr: "الملف التفاعلي الموثق", run: visit("https://black-mak.github.io/muhamed-cv/") },
     { id: "lang", en: "التبديل إلى العربية", ar: "Switch to English", hintEn: "واجهة باللغة العربية", hintAr: "English interface", run: () => setLang(ar ? "en" : "ar") },
     {
       id: "sound",

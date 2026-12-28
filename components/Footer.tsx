@@ -50,7 +50,7 @@ export default function Footer() {
             </TransitionLink>
           </div>
           <div className="flex flex-col items-start">
-            <a href="https://black-mak.github.io/cv/" target="_blank" rel="noopener noreferrer" className={line}>
+            <a href="https://black-mak.github.io/muhamed-cv/" target="_blank" rel="noopener noreferrer" className={line}>
               {t("nav.cv")}
             </a>
             {OUT.map((o) => (

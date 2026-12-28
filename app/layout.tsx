@@ -63,7 +63,7 @@ const jsonLd = {
     "https://www.behance.net/Muhmed-alaa-el-bank",
     "https://www.instagram.com/muhamedalaaelbank/",
 
-    "https://black-mak.github.io/cv/",
+    "https://black-mak.github.io/muhamed-cv/",
   ],
   knowsAbout: ["Logo Design", "Brand Identity", "Typography", "Arabic Calligraphy", "Visual Identity"],
   knowsLanguage: ["ar", "en"],

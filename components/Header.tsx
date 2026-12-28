@@ -10,7 +10,7 @@ import ThemeToggle from "./ThemeToggle";
 import TransitionLink from "./motion/TransitionLink";
 import { Go } from "./motion/Icon";
 
-const CV_URL = "https://black-mak.github.io/cv/";
+const CV_URL = "https://black-mak.github.io/muhamed-cv/";
 
 // Absolute hashes: the same menu has to work from a case study page.
 const LINKS = [
