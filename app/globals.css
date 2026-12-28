@@ -49,7 +49,7 @@
 .hero-title em {
   display: block;
   margin-top: 0.28em;
-  font-size: clamp(1.45rem, 3.9vw, 4rem);
+  font-size: clamp(1.45rem, 3.5vw, 3.2rem);
   line-height: 1;
 }
 [lang="ar"] .hero-title {
@@ -185,7 +185,7 @@
 [lang] .cx-name > span {
   font-size: min(20vw, 33svh);
   line-height: 0.92;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.012em;
 }
 @media (max-width: 1023px) {
   [lang] .cx-name > span {

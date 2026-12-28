@@ -103,6 +103,8 @@ ol {
    was clipped to the text box and shaved the last italic letter off. */
 .display em {
   font-style: normal;
+  /* its own size, so its own tracking: an inherited value would be too tight */
+  letter-spacing: -0.03em;
   color: var(--faint);
 }
 .t-hero {
@@ -158,7 +160,7 @@ ol {
   font-size: 17px;
   line-height: 1.75;
 }
-[lang="ar"] :is(.display, .t-3, .label, .btn, .link, [class*="tracking-"]) {
+[lang="ar"] :is(.display, .display em, .t-3, .label, .btn, .link, [class*="tracking-"]) {
   letter-spacing: 0;
 }
 [lang="ar"] .display {
