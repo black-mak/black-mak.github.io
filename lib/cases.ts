@@ -55,8 +55,8 @@ export const CASES: CaseStudy[] = [
       "tags": "Logo Design · Logotype · Identity",
       "summary": "Foundational studies in monogram, wordmark, and symbolic logo systems built for real-world use.",
       "body": [
-        "The first collection documents the studio's core method: research, sketch, then refine until the form carries the meaning on its own.",
-        "These marks still anchor client identities today — proof that a clear concept outlasts trends."
+        "Each mark starts from a letter or a simple shape. It then gets a color and a typeface, and appears on one object, such as a shipping box, a speaker or a notebook.",
+        "Some of these marks are used by clients. The 2026 presentation is a concept."
       ]
     },
     "ar": {
@@ -66,8 +66,8 @@ export const CASES: CaseStudy[] = [
       "tags": "تصميم شعار · لوجوتايب · هوية",
       "summary": "دراسات أساسية في الرمز الأحادي واللوجوتايب وأنظمة الشعارات الرمزية المبنية للاستخدام الحقيقي.",
       "body": [
-        "يوثّق المجلد الأول منهج الاستوديو الأساسي: بحث، رسم، ثم صقل حتى يحمل الشكل المعنى بذاته.",
-        "هذه العلامات ما زالت ترسو هويات العملاء اليوم — دليل أن المفهوم الواضح يصمد أمام الموضة."
+        "تبدأ كل علامة من حرف أو شكل بسيط، ثم تأخذ لونها وخطها، وتظهر على غرض واحد، مثل صندوق شحن أو سماعة أو دفتر.",
+        "بعض هذه العلامات يستخدمها عملاء. أما عرض 2026 فهو تصوّري."
       ]
     }
   },
@@ -105,22 +105,22 @@ export const CASES: CaseStudy[] = [
       "title": "BLACK MAK IDENTITY",
       "role": "Brand Identity · Art Direction",
       "year": "2018",
-      "tags": "Brand Identity · Art Direction · Studio Lockup",
-      "summary": "The visual identity for BLACK-MAK® — precision geometry, stark monochrome contrast, and identity systems engineered for physical and digital presence.",
+      "tags": "Brand Identity · Art Direction",
+      "summary": "The BLACK-MAK mark, applied to my upcoming line of men's essentials: T-shirts, hoodies, caps, bags, packaging and a storefront.",
       "body": [
-        "BLACK-MAK was built on a singular premise: a mark must survive the friction of the real world — from extreme reduction on screen to full-scale architectural signage.",
-        "The identity balances stark black-and-white contrast, bold typographic structure, and disciplined spatial hierarchy, creating a distinctive and memorable brand language."
+        "The garment comes first and one mark makes it recognizable. Each surface carries a single cue: the symbol, the name, or the two stacked.",
+        "Near-black and off-white do most of the work, with a small red square as the only accent. The product and store images are concept images, developed with AI assistance."
       ]
     },
     "ar": {
       "title": "BLACK MAK IDENTITY",
       "role": "هوية بصرية · إدارة فنية",
       "year": "2018",
-      "tags": "هوية بصرية · إدارة فنية · هوية الاستوديو",
-      "summary": "الهوية البصرية لاستوديو BLACK-MAK® — هندسة دقيقة، تباين أحادي صارم، وأنظمة هوية مهندسة للحضور الواقعي والرقمي.",
+      "tags": "هوية بصرية · إدارة فنية",
+      "summary": "علامة BLACK-MAK مطبّقة على خط ملابسي الرجالية الأساسية القادم: تيشيرتات وهودي وكابات وحقائب وتغليف وواجهة محل.",
       "body": [
-        "تأسست BLACK-MAK على مبدأ جوهري: العلامة يجب أن تصمد أمام اختبارات الواقع — من أقصى اختزال على الشاشات إلى اللوحات المعمارية الضخمة.",
-        "توازن الهوية بين التباين الحاد بالأبيض والأسود، والهيكل التايبوغرافي الجريء، والتدرج المكاني المنضبط، لتقديم لغة بصرية فريدة وراسخة."
+        "القطعة أولاً، وعلامة واحدة تكفي للتعرّف عليها. يحمل كل سطح عنصراً واحداً: الرمز، أو الاسم، أو الاثنين معاً.",
+        "يعتمد التصميم على الأسود والأبيض المائل للدفء، مع مربع أحمر صغير. صور المنتجات والمحل صور تصوّرية طُوّرت بمساعدة الذكاء الاصطناعي."
       ]
     }
   },
@@ -148,9 +148,9 @@ export const CASES: CaseStudy[] = [
       "role": "Arabic Calligraphy",
       "year": "2020",
       "tags": "Arabic Calligraphy · Behance Collection",
-      "summary": "A study of Arabic letterforms — balance, rhythm, and contemporary calligraphic expression.",
+      "summary": "Arabic lettering in ink and brush, from sketchbook studies to finished words.",
       "body": [
-        "These pieces explore where tradition meets a modern grid: the stroke as both signal and ornament.",
+        "The collection runs from pen on paper to single brush words, such as the Arabic word for love.",
         "Published as a Behance collection, they remain a reference library for the studio's Arabic work."
       ]
     },
@@ -159,9 +159,9 @@ export const CASES: CaseStudy[] = [
       "role": "خط عربي",
       "year": "2020",
       "tags": "خط عربي · مجموعة Behance",
-      "summary": "دراسة في الحروف العربية — التوازن والإيقاع والتعبير الخطي المعاصر.",
+      "summary": "حروف عربية بالحبر والفرشاة، من تمارين دفتر الرسم إلى الكلمة المكتملة.",
       "body": [
-        "تستكشف هذه الأعمال حيث يلتقي التراث بشبكة حديثة: الخط إشارة وزخرفة في آنٍ.",
+        "تبدأ المجموعة بالقلم على الورق وتصل إلى كلمات مفردة بالفرشاة، مثل كلمة «حب».",
         "نُشرت كمجموعة على Behance، وتبقى مكتبة مرجعية للأعمال العربية في الاستوديو."
       ]
     }
@@ -213,23 +213,23 @@ export const CASES: CaseStudy[] = [
     "en": {
       "title": "1.1",
       "role": "Visual Identity · Fashion & Apparel",
-      "year": "2016",
+      "year": "2016, rebuilt 2026",
       "tags": "Visual Identity · Fashion & Apparel · Monogram",
-      "summary": "1.1 (ONE POINT ONE) — a minimalist, high-contrast visual identity and custom mark developed for contemporary fashion and lifestyle.",
+      "summary": "1.1 (One Point One): a mark from 2016, rebuilt in 2026 as the identity for a concept menswear line.",
       "body": [
-        "1.1 merges numeric typography with industrial grid geometry, creating a versatile mark that scales effortlessly across fabric labels, physical tags, and digital storefronts.",
-        "From screen-printed apparel to refined tactile stationery, every touchpoint reflects disciplined reduction and modern aesthetic precision."
+        "The symbol is a quarter circle over a square. The name is a small sum: 1 is the person, 0.1 is the first move, and 1.1 is the person in motion.",
+        "The system covers a hoodie, a T-shirt and an overshirt, with labels, packaging, outdoor and social formats. The garments are proposals and the photography is AI-generated."
       ]
     },
     "ar": {
       "title": "1.1",
       "role": "هوية بصرية · أزياء وموضة",
-      "year": "2016",
+      "year": "2016، إعادة بناء 2026",
       "tags": "هوية بصرية · أزياء وموضة · مونوغرام",
-      "summary": "1.1 (ONE POINT ONE) — هوية بصرية مينيمالية عالية التباين وعلامة مخصصة لعلامة أزياء ونمط حياة عصري.",
+      "summary": "1.1 (One Point One): علامة من 2016، أُعيد بناؤها في 2026 كهوية لخط تصوّري من الملابس الرجالية.",
       "body": [
-        "تدمج 1.1 بين التايبوغرافي العددي وهندسة الشبكة الصناعية، لتكوين علامة مرنة تتوسع بسلاسة عبر ملصقات الأقمشة والبطاقات والواجهات الرقمية.",
-        "من مطبوعات الأزياء إلى القرطاسية الملموسة الراقية، يعكس كل تطبيق اختزالاً منضبطاً ودقة جمالية معاصرة."
+        "الرمز ربع دائرة فوق مربع. والاسم عملية جمع صغيرة: 1 هو الشخص، و0.1 هي الخطوة الأولى، و1.1 هو الشخص وهو يتحرك.",
+        "يشمل النظام هودي وتيشيرت وقميصاً خارجياً، مع الملصقات والتغليف والإعلانات الخارجية ومنشورات السوشيال. القطع مقترحات، والصور مولّدة بالذكاء الاصطناعي."
       ]
     }
   },
@@ -308,23 +308,23 @@ export const CASES: CaseStudy[] = [
     "en": {
       "title": "SECURITY EYE",
       "role": "Visual Identity · Branding",
-      "year": "2016",
-      "tags": "Visual Identity · Branding · Surveillance",
-      "summary": "SECURITY EYE — a sharp, vigilant visual identity designed for modern security and optical technology systems.",
+      "year": "2016, developed 2026",
+      "tags": "Visual Identity · Eyewear · Concept",
+      "summary": "A visual identity for a prescription eyewear and sunglasses brand, built around a custom-drawn wordmark.",
       "body": [
-        "The project explores clarity, vigilance, and focus: translating surveillance and visual acuity into a confident, iconic brand mark.",
-        "Engineered for industrial applications, packaging, uniforms, and digital interfaces with unwavering legibility and geometric authority."
+        "The letters were drawn for this name, with open curves and a wide fork in the Y. Dark ink and ivory lead, and vermilion adds warmth.",
+        "The system covers packaging, a storefront, an outdoor banner and a digital campaign. This is a concept project, and the people and places are generated images."
       ]
     },
     "ar": {
       "title": "SECURITY EYE",
       "role": "هوية بصرية · علامة تجارية",
-      "year": "2016",
-      "tags": "هوية بصرية · علامة تجارية · أنظمة أمنية",
-      "summary": "SECURITY EYE — هوية بصرية حادة ويقظة صُممت لتقنيات المراقبة والأنظمة البصرية الحديثة.",
+      "year": "2016، تطوير 2026",
+      "tags": "هوية بصرية · نظارات · مشروع تصوّري",
+      "summary": "هوية بصرية لعلامة نظارات طبية وشمسية، تقوم على اسم مرسوم خصيصاً لها.",
       "body": [
-        "يستكشف المشروع مفاهيم الوضوح واليقظة والتركيز: ترجمة حدة الرؤية والحماية إلى علامة تجارية واثقة وأيقونية.",
-        "مبنية لتلائم التطبيقات الصناعية، والتغليف، والزي الموحد، والواجهات الرقمية بدرجة مقروئية استثنائية وهيبة هندسية."
+        "رُسمت الحروف لهذا الاسم تحديداً، بمنحنيات مفتوحة وتفرّع واسع في حرف Y. الكحلي الداكن والعاجي هما الأساس، والبرتقالي المحمر يضيف الدفء.",
+        "يشمل النظام التغليف وواجهة محل ولافتة خارجية وحملة رقمية. هذا مشروع تصوّري، وصور الأشخاص والأماكن فيه مولّدة."
       ]
     }
   },
@@ -350,9 +350,9 @@ export const CASES: CaseStudy[] = [
       "role": "Arabic Calligraphy · Logotype",
       "year": "2022",
       "tags": "Arabic Calligraphy · Logotype",
-      "summary": "MAKEEN — a calligraphic identity where the word itself becomes the mark.",
+      "summary": "MAKEEN: one Arabic word, drawn many ways.",
       "body": [
-        "MAKEEN translates presence and poise; the identity treats the word as both meaning and logo.",
+        "Makeen means firm, well established. The same four letters become brush calligraphy, a bird, a spiral and a square geometric block.",
         "Drawn, then systematized, so it works as a stamp, a sign, and a screen."
       ]
     },
@@ -361,9 +361,9 @@ export const CASES: CaseStudy[] = [
       "role": "خط عربي · لوجوتايب",
       "year": "2022",
       "tags": "خط عربي · لوجوتايب",
-      "summary": "MAKEEN — هوية خطية حيث تصبح الكلمة ذاتها العلامة.",
+      "summary": "مكين: كلمة عربية واحدة، مرسومة بأشكال كثيرة.",
       "body": [
-        "MAKEEN تعني الحضور والثبات؛ وتعامل الهوية الكلمة كمعنى وشعار معاً.",
+        "مكين تعني الثابت الراسخ. الحروف الأربعة نفسها تصير خطاً بالفرشاة، وطائراً، وحلزوناً، وكتلة هندسية مربعة.",
         "مُرسومة ثم مُنظَّمة لتعمل كختم ولافتة وشاشة."
       ]
     }
@@ -397,22 +397,22 @@ export const CASES: CaseStudy[] = [
       "title": "Outdoor Advertising",
       "role": "Applied Design · Campaigns",
       "year": "2016 — 2019",
-      "tags": "Applied Design · Campaigns",
-      "summary": "Large-format signage and campaign visuals built for distance, speed, and street-level readability.",
+      "tags": "Signage · Banners · Arabic Lettering",
+      "summary": "Storefront signs and banners for local businesses: motorcycle showrooms, food markets, cafés, a veterinary supplier, a clinic and an electrical shop.",
       "body": [
-        "Years on retail chains across Egypt taught a simple rule: at 80km/h, only contrast and clarity survive.",
-        "Every layout is engineered for the brief glance — bold type, restrained color, and a single readable idea."
+        "Each one leads with the owner's name or the shop's name in large Arabic lettering, so people can read it from across the street.",
+        "One strong image says what the business sells: a motorcycle, a cup of coffee, a light bulb."
       ]
     },
     "ar": {
       "title": "الإعلانات الخارجية",
       "role": "تصميم تطبيقي · حملات",
       "year": "2016 — 2019",
-      "tags": "تصميم تطبيقي · حملات",
-      "summary": "لوحات كبيرة الحجم وحملات بصرية مصمَّمة للمسافة والسرعة والقراءة من الشارع.",
+      "tags": "لافتات · بنرات · خط عربي",
+      "summary": "لافتات وواجهات لأعمال محلية: معارض موتوسيكلات، ومحلات مواد غذائية، وكافيهات، وشركة مستلزمات بيطرية، وعيادة، ومحل أدوات كهربائية.",
       "body": [
-        "سنوات مع سلاسل تجارية في أنحاء مصر علّمت قاعدة بسيطة: عند 80 كم/س، لا ينجو سوى التباين والوضوح.",
-        "كل تخطيط مهندَس للنظرة السريعة — خط جريء، لون مُقيّد، وفكرة واحدة مقروءة."
+        "يتصدّر كل تصميم اسمُ صاحب المحل أو اسمُ المحل بخط عربي كبير، ليُقرأ من الجهة المقابلة من الشارع.",
+        "وصورة واحدة واضحة تقول ما يبيعه المكان: موتوسيكل، أو فنجان قهوة، أو لمبة."
       ]
     }
   }
