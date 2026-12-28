@@ -1,31 +1,43 @@
 import type { Config } from "tailwindcss";
 
+const channel = (name: string) => `rgb(var(--${name}-c) / <alpha-value>)`;
+
 export default {
-  content: [
-    "./app/**/*.{js,ts,jsx,tsx,mdx}",
-    "./components/**/*.{js,ts,jsx,tsx,mdx}",
-  ],
+  content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
+  // The sites have their own .container (base.css); the built-in one would win.
+  corePlugins: { container: false },
   theme: {
+    // Timings are tokens. There is no numeric scale to hardcode from.
+    transitionDuration: {
+      DEFAULT: "var(--dur-quick)",
+      instant: "var(--dur-instant)",
+      quick: "var(--dur-quick)",
+      base: "var(--dur-base)",
+      slow: "var(--dur-slow)",
+      cinema: "var(--dur-cinema)",
+    },
+    transitionTimingFunction: {
+      DEFAULT: "var(--ease-out)",
+      out: "var(--ease-out)",
+      "in-out": "var(--ease-in-out)",
+      spring: "var(--spring-hover)",
+    },
     extend: {
       colors: {
-        ink: "var(--ink)",
-        muted: "var(--muted)",
-        faint: "var(--faint)",
-        bg: "var(--bg)",
-        surface: "var(--surface)",
-        "surface-2": "var(--surface-2)",
-        line: "var(--line)",
-        "line-strong": "var(--line-strong)",
-        seal: "var(--seal)",
+        ink: channel("ink"),
+        muted: channel("muted"),
+        faint: channel("faint"),
+        bg: channel("bg"),
+        surface: channel("surface"),
+        "surface-2": channel("surface-2"),
+        seal: channel("seal"),
+        line: "rgb(var(--line-c) / calc(var(--line-a) * <alpha-value>))",
+        "line-strong": "rgb(var(--line-c) / calc(var(--line-strong-a) * <alpha-value>))",
       },
       fontFamily: {
-        sans: ["var(--font-signate)", "Helvetica Neue", "Arial", "sans-serif"],
+        sans: ["var(--font-body)", "Helvetica Neue", "Arial", "sans-serif"],
         mono: ["var(--font-mono)", "ui-monospace", "monospace"],
-        ar: ["var(--font-ar)", "IBM Plex Sans Arabic", "Arial", "sans-serif"],
-        signature: ["var(--font-signature)", "Soullife", "cursive"],
       },
-      maxWidth: { container: "1380px" },
-      transitionTimingFunction: { smooth: "cubic-bezier(.22,1,.36,1)" },
     },
   },
   plugins: [],

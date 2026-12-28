@@ -1,0 +1,68 @@
+/* ============================================================================
+   Colour, type and space tokens. Byte-identical in the portfolio and the CV.
+   Colours are stored as channels so Tailwind's opacity modifiers work
+   (bg-bg/90, border-line/60). Before this they compiled to nothing, which is
+   why the header and floating controls were see-through.
+   ========================================================================= */
+:root {
+  --bg-c: 7 7 8;
+  --surface-c: 15 16 18;
+  --surface-2-c: 23 24 27;
+  --ink-c: 245 245 241;
+  --muted-c: 160 160 155;
+  --faint-c: 139 139 135;
+  --seal-c: 201 162 39;
+  --line-c: 255 255 255;
+  --line-a: 0.13;
+  --line-strong-a: 0.28;
+
+  --container: min(1440px, 100vw - clamp(2.25rem, 8vw, 9rem));
+  --section: clamp(5.5rem, 11vw, 11rem);
+
+  --t-label: 0.8125rem;
+  --t-hero: clamp(2.2rem, 8.6vw, 8.75rem);
+  --t-1: clamp(2.35rem, 6.6vw, 6.5rem);
+  --t-2: clamp(2rem, 4.6vw, 4.25rem);
+  --t-3: clamp(1.45rem, 2.5vw, 2.25rem);
+  --t-lede: clamp(1.08rem, 1.35vw, 1.3rem);
+}
+[data-theme="light"] {
+  --bg-c: 239 238 233;
+  --surface-c: 228 226 221;
+  --surface-2-c: 216 214 208;
+  --ink-c: 10 10 10;
+  --muted-c: 80 80 75;
+  --faint-c: 100 97 90;
+  --seal-c: 122 92 10;
+  --line-c: 0 0 0;
+  --line-a: 0.14;
+  --line-strong-a: 0.3;
+}
+/* A section can hold the dark studio surface in either theme. */
+:root,
+[data-theme="light"],
+.obsidian {
+  --bg: rgb(var(--bg-c));
+  --surface: rgb(var(--surface-c));
+  --surface-2: rgb(var(--surface-2-c));
+  --ink: rgb(var(--ink-c));
+  --muted: rgb(var(--muted-c));
+  --faint: rgb(var(--faint-c));
+  --seal: rgb(var(--seal-c));
+  --line: rgb(var(--line-c) / var(--line-a));
+  --line-strong: rgb(var(--line-c) / var(--line-strong-a));
+}
+.obsidian {
+  --bg-c: 7 7 8;
+  --surface-c: 15 16 18;
+  --surface-2-c: 23 24 27;
+  --ink-c: 245 245 241;
+  --muted-c: 160 160 155;
+  --faint-c: 139 139 135;
+  --seal-c: 201 162 39;
+  --line-c: 255 255 255;
+  --line-a: 0.13;
+  --line-strong-a: 0.28;
+  background: var(--bg);
+  color: var(--ink);
+}
