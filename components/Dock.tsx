@@ -1,0 +1,69 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import { useI18n } from "@/lib/i18n";
+import { sound } from "@/lib/sound";
+import TransitionLink from "./motion/TransitionLink";
+import { Go } from "./motion/Icon";
+
+const WHATSAPP =
+  "https://wa.me/201002462821?text=Hi%20Muhamed%2C%20I%20found%20BLACK-MAK%20and%20I%27d%20like%20to%20discuss%20a%20branding%20project.";
+
+/**
+ * The one floating control. It replaces three that used to sit on top of each
+ * other (WhatsApp, the project button and the quick-actions pill). It arrives
+ * after the hero and leaves when the visitor reaches the form.
+ */
+export default function Dock() {
+  const { t } = useI18n();
+  const pathname = usePathname();
+  const [show, setShow] = useState(false);
+
+  useEffect(() => {
+    let raf = 0;
+    const read = () => {
+      raf = 0;
+      const form = document.getElementById("start-a-project");
+      const atForm = form ? form.getBoundingClientRect().top < window.innerHeight * 0.8 : false;
+      setShow(window.scrollY > window.innerHeight * 0.7 && !atForm);
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(read);
+    };
+    read();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [pathname]);
+
+  // The product page has its own call to action.
+  if (pathname === "/mak-cortex" || pathname === "/pay") return null;
+
+  return (
+    <div
+      inert={!show}
+      className={`fixed bottom-4 end-4 z-[70] flex items-stretch transition-[transform,opacity] duration-base sm:bottom-6 sm:end-6 ${
+        show ? "" : "translate-y-6 opacity-0"
+      }`}
+    >
+      <TransitionLink href="/#start-a-project" onClick={() => sound.click("crisp")} className="btn btn-light">
+        {t("nav.cta")}
+        <Go />
+      </TransitionLink>
+      <a
+        href={WHATSAPP}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Discuss Your Project on WhatsApp"
+        className="grid w-[3.25rem] place-items-center bg-surface-2 text-ink transition-colors hover:bg-ink hover:text-bg"
+      >
+        <svg viewBox="0 0 24 24" className="h-6 w-6 fill-current" aria-hidden="true">
+          <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.15c-1.52 0-3.01-.41-4.3-1.18l-.31-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.36c0-4.54 3.7-8.23 8.24-8.23s8.24 3.69 8.24 8.23-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.42-.14-.01-.31-.01-.47-.01-.16 0-.43.06-.65.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z" />
+        </svg>
+      </a>
+    </div>
+  );
+}
