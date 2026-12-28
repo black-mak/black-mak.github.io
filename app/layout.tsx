@@ -82,8 +82,9 @@ const servicesLd = {
 };
 
 // Runs before first paint: language, direction and theme with no flash, and a
-// once-per-session flag that lets the opening curtain play on the homepage.
-const boot = `(function(){try{var d=document.documentElement,l=localStorage.getItem('bm-lang');if(!l){l=(navigator.language||'en').toLowerCase().indexOf('ar')===0?'ar':'en';}if(l==='ar'){d.lang='ar';d.dir='rtl';}if(localStorage.getItem('bm-theme')==='light'){d.dataset.theme='light';}if(location.pathname==='/'&&!sessionStorage.getItem('bm_intro_seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.setItem('bm_intro_seen','1');d.dataset.intro='';setTimeout(function(){delete d.dataset.intro;},1600);}}catch(e){}})();`;
+// once-per-visitor flag that lets the opening curtain play on the homepage.
+// A link to a section never waits for it.
+const boot = `(function(){try{var d=document.documentElement,l=localStorage.getItem('bm-lang');if(!l){l=(navigator.language||'en').toLowerCase().indexOf('ar')===0?'ar':'en';}if(l==='ar'){d.lang='ar';d.dir='rtl';}if(localStorage.getItem('bm-theme')==='light'){d.dataset.theme='light';}if(location.pathname==='/'&&!location.hash&&!localStorage.getItem('bm_intro_seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){localStorage.setItem('bm_intro_seen','1');d.dataset.intro='';setTimeout(function(){delete d.dataset.intro;},1600);}}catch(e){}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
