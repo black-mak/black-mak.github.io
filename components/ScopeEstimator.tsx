@@ -116,7 +116,7 @@ export default function ScopeEstimator() {
     <section id="estimator" className="section border-t border-line bg-surface">
       <div className="container">
         <SectionHead
-          index={ar ? "٠٧ / حاسبة نطاق العمل والاستثمار" : "07 / SCOPE & INVESTMENT ESTIMATOR"}
+          index={ar ? "08 / حاسبة نطاق العمل والاستثمار" : "08 / SCOPE & INVESTMENT ESTIMATOR"}
           title={
             ar
               ? "حدد نطاق مشروعك.<br/><em>بشفافية تامة ودون مفاجآت.</em>"

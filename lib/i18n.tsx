@@ -193,7 +193,7 @@ const EN: Dict = {
     "Responsive, professional, and patient with revisions. Delivered exactly what he promised, on time.",
   "proof.3role": "Restaurant owner — USA",
 
-  "pricing.index": "08 / INVESTMENT",
+  "pricing.index": "09 / INVESTMENT",
   "pricing.title": "Clear scope.<br/><em>Clear start.</em>",
   "pricing.note":
     "Starting prices are based on focused project scopes. Every engagement is scoped individually according to complexity, deliverables, timeline, and level of strategic involvement.",
@@ -261,7 +261,7 @@ const EN: Dict = {
   "pricing.cta2": "Start a Typographic Project",
   "pricing.cta3": "Build My Identity",
 
-  "payment.index": "10 / PAYMENT",
+  "payment.index": "PAYMENT",
   "payment.title": "Payment<br/><em>after approval.</em>",
   "payment.note":
     "After the proposal is approved, choose your preferred payment method and copy the details securely.",
@@ -276,7 +276,7 @@ const EN: Dict = {
   "payment.backQ": "Not ready yet? Go back to the brief.",
   "payment.backCta": "Back to the project form",
 
-  "faq.index": "09 / FAQ",
+  "faq.index": "10 / FAQ",
   "faq.title": "Before<br/><em>we begin.</em>",
   "faq.1q": "How long does a project take?",
   "faq.1a":
@@ -584,7 +584,7 @@ const AR: Dict = {
     "متجاوب، احترافي، وصبور مع المراجعات. سلّم بالضبط ما وعد به، في موعده.",
   "proof.3role": "صاحب مطعم — أمريكا",
 
-  "pricing.index": "08 / الاستثمار",
+  "pricing.index": "09 / الاستثمار",
   "pricing.title": "نطاق واضح.<br/><em>بداية واضحة.</em>",
   "pricing.note": "أسعار البداية مبنية على نطاقات مشاريع مركّزة. كل مشروع يُحدد فرديًا حسب التعقيد والمخرجات والجدول الزمني ومستوى المشاركة الاستراتيجية المطلوبة.",
   "pricing.notEvery": "ليس كل مشروع يحتاج هوية كاملة. سأوصي بالنطاق الذي يحتاجه مشروعك فعلاً قبل أن نبدأ.",
@@ -650,7 +650,7 @@ const AR: Dict = {
   "pricing.cta2": "ابدأ مشروع التايبوغرافي",
   "pricing.cta3": "ابنِ هويتي",
 
-  "payment.index": "10 / الدفع",
+  "payment.index": "الدفع",
   "payment.title": "الدفع<br/><em>بعد الموافقة.</em>",
   "payment.note": "بعد الموافقة على العرض، اختر وسيلة الدفع المفضلة لديك وانسخ التفاصيل بأمان.",
   "payment.label": "الدفع — بعد موافقة العرض",
@@ -664,7 +664,7 @@ const AR: Dict = {
   "payment.backQ": "غير جاهز بعد؟ ارجع إلى البريف.",
   "payment.backCta": "العودة لنموذج المشروع",
 
-  "faq.index": "09 / أسئلة",
+  "faq.index": "10 / أسئلة",
   "faq.title": "قبل<br/><em>أن نبدأ.</em>",
   "faq.1q": "كم يستغرق المشروع؟",
   "faq.1a":
