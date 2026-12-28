@@ -19,9 +19,9 @@ export const metadata: Metadata = {
 export default function CalligraphicWordmarkPage() {
   return (
     <main className="pt-[76px]">
-      <section className="section">
-        <div className="container narrow">
-          <span className="eyebrow mb-6 block text-faint">02 / CALLIGRAPHIC WORDMARKS</span>
+      <section className="section !pt-[clamp(3.5rem,7vw,6rem)]">
+        <div className="container max-w-[900px]">
+          <span className="label mb-6 block text-faint">02 / CALLIGRAPHIC WORDMARKS</span>
           <h1 className="display text-[clamp(2.4rem,6vw,5rem)]">
             The name<br />
             <em>is the mark.</em>
@@ -59,7 +59,7 @@ export default function CalligraphicWordmarkPage() {
               sizes="(max-width: 900px) 92vw, 900px"
               className="w-full object-cover"
             />
-            <figcaption className="border-t border-line px-5 py-3 font-mono text-[0.62rem] uppercase tracking-[0.13em] text-faint">
+            <figcaption className="border-t border-line px-5 py-3 font-mono text-xs text-faint">
               Calligraphy studies — the stroke is both signal and structure.
             </figcaption>
           </figure>

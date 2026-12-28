@@ -1,4 +1,5 @@
-import Link from "next/link";
+import { Down, Go } from "@/components/motion/Icon";
+import TransitionLink from "@/components/motion/TransitionLink";
 import { MARK_VIEWBOX, MARK_D } from "@/components/BrandMark";
 
 export const metadata = {
@@ -10,7 +11,7 @@ export const metadata = {
 export default function NotFound() {
   return (
     <section className="container flex min-h-[100svh] flex-col items-center justify-center gap-8 pt-[76px] text-center">
-      <span className="eyebrow text-faint">404 / MARK NOT FOUND</span>
+      <span className="label text-faint">404 / MARK NOT FOUND</span>
 
       <svg
         viewBox={MARK_VIEWBOX}
@@ -28,7 +29,7 @@ export default function NotFound() {
         />
       </svg>
 
-      <h1 className="display text-[clamp(2.4rem,7vw,5.5rem)]">
+      <h1 className="display t-1 settle">
         This page<br />
         <em>was never drawn.</em>
       </h1>
@@ -39,14 +40,14 @@ export default function NotFound() {
       </p>
 
       <div className="flex flex-wrap items-center justify-center gap-4">
-        <Link href="/" className="btn btn-light">
+        <TransitionLink href="/" className="btn btn-light">
           <span>Back to the studio</span>
-          <span>↗</span>
-        </Link>
-        <Link href="/#work" className="btn btn-ghost">
+          <Go />
+        </TransitionLink>
+        <TransitionLink href="/#work" className="btn btn-ghost">
           <span>View selected work</span>
-          <span>↓</span>
-        </Link>
+          <Down />
+        </TransitionLink>
       </div>
     </section>
   );

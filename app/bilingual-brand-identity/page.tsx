@@ -18,9 +18,9 @@ export const metadata: Metadata = {
 export default function BilingualIdentityPage() {
   return (
     <main className="pt-[76px]">
-      <section className="section">
-        <div className="container narrow">
-          <span className="eyebrow mb-6 block text-faint">03 / BILINGUAL BRAND IDENTITY</span>
+      <section className="section !pt-[clamp(3.5rem,7vw,6rem)]">
+        <div className="container max-w-[900px]">
+          <span className="label mb-6 block text-faint">03 / BILINGUAL BRAND IDENTITY</span>
           <h1 className="display text-[clamp(2.4rem,6vw,5rem)]">
             Two scripts.<br />
             <em>One identity.</em>
@@ -55,7 +55,7 @@ export default function BilingualIdentityPage() {
           </div>
 
           <div className="mt-14 border border-line bg-surface p-[clamp(1.5rem,4vw,3rem)]">
-            <div className="flex flex-wrap items-center justify-between gap-8 font-mono text-[0.72rem] uppercase tracking-[0.2em] text-faint">
+            <div className="flex flex-wrap items-center justify-between gap-8 font-mono text-xs text-faint">
               <span dir="ltr">عربي — AR</span>
               <span className="text-ink" aria-hidden="true">◆</span>
               <span dir="ltr">LATIN — EN</span>

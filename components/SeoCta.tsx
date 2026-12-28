@@ -1,30 +1,31 @@
 "use client";
 
 import { useI18n } from "@/lib/i18n";
-import Reveal from "./Reveal";
-import HeadlineReveal from "./HeadlineReveal";
+import Headline from "./motion/Headline";
+import { Go } from "./motion/Icon";
+import TransitionLink from "./motion/TransitionLink";
 
-// The closing bridge on SEO landing pages — one job: carry the reader from
-// the argument to the studio's proof and the inquiry form.
+// The closing bridge on SEO landing pages: from the argument to the proof.
 export default function SeoCta() {
   const { t } = useI18n();
   return (
     <section className="section border-t border-line bg-surface">
-      <div className="container flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
-        <div>
-          <span className="eyebrow mb-4 block text-faint">{t("seo.eyebrow")}</span>
-          <HeadlineReveal className="display text-[clamp(2rem,4.6vw,3.8rem)]" html={t("seo.title")} />
-          <p className="lede mt-6 max-w-[52ch]">{t("seo.text")}</p>
+      <div className="container grid grid-cols-1 gap-x-10 gap-y-10 lg:grid-cols-12 lg:items-end">
+        <div className="lg:col-span-7">
+          <p className="label mb-5 text-faint">{t("seo.eyebrow")}</p>
+          <Headline className="t-1" html={t("seo.title")} />
         </div>
-        <div className="flex flex-wrap gap-3">
-          <a href="/#work" className="btn btn-ghost">
-            <span>{t("seo.work")}</span>
-            <span aria-hidden="true">↓</span>
-          </a>
-          <a href="/#start-a-project" className="btn btn-light">
-            <span>{t("seo.cta")}</span>
-            <span aria-hidden="true">↗</span>
-          </a>
+        <div className="lg:col-span-5">
+          <p className="lede">{t("seo.text")}</p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <TransitionLink href="/#start-a-project" data-magnetic className="btn btn-light">
+              {t("seo.cta")}
+              <Go />
+            </TransitionLink>
+            <TransitionLink href="/#work" className="btn btn-ghost">
+              {t("seo.work")}
+            </TransitionLink>
+          </div>
         </div>
       </div>
     </section>
